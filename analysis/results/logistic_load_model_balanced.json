@@ -1,0 +1,114 @@
+{
+  "run_utc": "2026-11-27T16:27:41Z",
+  "script": "analysis/logistic_load_model.py",
+  "model": "log-odds(high load) = -0.029 -0.314 * z(dRMSSD20) +0.141 * z(dPhasicAUC20)   (z = per-person standardised; high = RTLX > 50)",
+  "coefficients": {
+    "intercept": -0.0286,
+    "d_rmssd20_ms": -0.3139,
+    "d_phasic_auc20": 0.1406
+  },
+  "odds_ratio_per_sd": {
+    "d_rmssd20_ms": 0.731,
+    "d_phasic_auc20": 1.151
+  },
+  "training": {
+    "people": 22,
+    "maus_participants": 21,
+    "spans": 1968,
+    "high_spans": 474,
+    "hanzada_spans": 89,
+    "hanzada_high_spans": 12,
+    "weighting": "equal per person (each person's spans sum to 1); classes balanced (total high weight = total low weight)"
+  },
+  "training_fit_in_sample": {
+    "all_people": {
+      "span": {
+        "n": 1968,
+        "n_high": 474,
+        "accuracy": 0.568,
+        "balanced_accuracy": 0.58,
+        "always_majority_accuracy": 0.759,
+        "auc": 0.597
+      },
+      "period": {
+        "n": 156,
+        "n_high": 35,
+        "accuracy": 0.622,
+        "balanced_accuracy": 0.584,
+        "always_majority_accuracy": 0.776,
+        "auc": 0.639
+      }
+    },
+    "hanzada": {
+      "span": {
+        "n": 89,
+        "n_high": 12,
+        "accuracy": 0.573,
+        "balanced_accuracy": 0.402,
+        "always_majority_accuracy": 0.865,
+        "auc": 0.407
+      },
+      "period": {
+        "n": 30,
+        "n_high": 4,
+        "accuracy": 0.567,
+        "balanced_accuracy": 0.327,
+        "always_majority_accuracy": 0.867,
+        "auc": 0.452
+      }
+    }
+  },
+  "test_field_recording": {
+    "recording": "20261119T144453Z_busy",
+    "span": {
+      "n": 75,
+      "n_high": 60,
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.5,
+      "always_majority_accuracy": 0.8,
+      "auc": 0.448
+    },
+    "period": {
+      "n": 5,
+      "n_high": 4,
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.5,
+      "always_majority_accuracy": 0.8,
+      "auc": 0.75
+    }
+  },
+  "maus_regression_per_person_z": {
+    "equation": "RTLX = 31.46 -3.477 * z(dRMSSD20) +2.269 * z(dPhasicAUC20)",
+    "coefficients": {
+      "intercept": {
+        "estimate": 31.4589,
+        "ci95_trial_clustered": [
+          26.884,
+          36.034
+        ],
+        "p_trial_clustered": 0.0
+      },
+      "d_rmssd20_ms": {
+        "estimate": -3.4767,
+        "ci95_trial_clustered": [
+          -5.672,
+          -1.281
+        ],
+        "p_trial_clustered": 0.0021
+      },
+      "d_phasic_auc20": {
+        "estimate": 2.2687,
+        "ci95_trial_clustered": [
+          0.134,
+          4.404
+        ],
+        "p_trial_clustered": 0.0375
+      }
+    },
+    "r2": 0.025,
+    "rmse": 26.08,
+    "spans": 1879,
+    "trials": 126
+  },
+  "decisions_by": "Hanzada (2026-11-27): RTLX > 50, class weights balanced, 2 features, per-person z-score, equal weight per person, 20 s spans, unpenalised fit, recording 2 only, 0.5 cut-off"
+}

@@ -1,0 +1,48 @@
+# Infrastructure only: HiveMQ CE (MQTT broker) + QuestDB (time-series DB).
+# Project Python (bridge, live predictor, dashboard) runs in .venv, not Docker:
+# python -m app.main
+#
+# Security:
+#  - Only 8883 (MQTT over mutual TLS) is reachable from the network, because the
+#    Pico must reach it; everything else is bound to 127.0.0.1 (this laptop only).
+#  - Credentials come from .env (gitignored; template: .env.example). Docker
+#    Compose reads .env automatically for the ${...} values below.
+
+services:
+  hivemq:
+    image: hivemq/hivemq-ce:latest   # TODO pin a version tag for reproducibility
+    ports:
+      - "8883:8883"                  # MQTT over TLS, client certificate REQUIRED (config.xml)
+    environment:
+      # Substituted into config.xml as ${...} (HiveMQ CE config placeholders)
+      - HIVEMQ_KEYSTORE_PASSWORD=${HIVEMQ_KEYSTORE_PASSWORD:?set in .env}
+      - HIVEMQ_TRUSTSTORE_PASSWORD=${HIVEMQ_TRUSTSTORE_PASSWORD:?set in .env}
+    volumes:
+      # Only the two stores HiveMQ needs (least privilege, 2026-11-20): the CA key,
+      # server.key and client keys in hivemq/tls/ stay out of the container.
+      - ./hivemq/tls/hivemq.jks:/opt/hivemq/tls/hivemq.jks:ro
+      - ./hivemq/tls/truststore.jks:/opt/hivemq/tls/truststore.jks:ro
+      - ./hivemq/config.xml:/opt/hivemq/conf/config.xml:ro
+    restart: unless-stopped
+
+  questdb:
+    image: questdb/questdb:8.1.1
+    ports:
+      - "127.0.0.1:9000:9000"        # web console + REST + ILP over HTTP (basic auth)
+      - "127.0.0.1:8812:8812"        # Postgres wire protocol (password auth)
+      # 9009 (ILP over TCP) is NOT published and is disabled below: it has no
+      # authentication in QuestDB open source.
+    environment:
+      - QDB_PG_USER=${QDB_PG_USER:?set in .env}
+      - QDB_PG_PASSWORD=${QDB_PG_PASSWORD:?set in .env}
+      - QDB_HTTP_USER=${QDB_HTTP_USER:?set in .env}
+      - QDB_HTTP_PASSWORD=${QDB_HTTP_PASSWORD:?set in .env}
+      - QDB_LINE_TCP_ENABLED=false
+    volumes:
+      - questdb_data:/var/lib/questdb   # collected data: never `docker compose down -v`
+    restart: unless-stopped
+
+  # The Python services run in .venv, not in containers.
+
+volumes:
+  questdb_data:

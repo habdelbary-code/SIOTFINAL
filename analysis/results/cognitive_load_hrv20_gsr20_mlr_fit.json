@@ -1,0 +1,405 @@
+{
+  "model": "RTLX ~ b0 + b1*d_rmssd20_ms + b2*d_phasic_auc20 (OLS), fitted on REAL data only",
+  "feature_set": "hrv20_gsr20",
+  "sensitivity_excluding_ecg_gate_failures": null,
+  "fitted_utc": "2026-11-27T15:55:34Z",
+  "script": "analysis/fit_cognitive_load_mlr.py",
+  "synthetic": false,
+  "training_data": "n-back sessions only (field data used only for the transfer test)",
+  "sessions": [
+    "20261115T191819Z_moderate_s04",
+    "20261117T210326Z_quiet_s01",
+    "20261117T211257Z_quiet_s02",
+    "20261117T212227Z_moderate_s03",
+    "20261117T213130Z_quiet_s05",
+    "20261119T105829Z_busy_s06",
+    "20261125T154258Z_quiet_s07",
+    "20261125T155217Z_quiet_s08",
+    "20261125T160212Z_quiet_s09",
+    "20261127T154531Z_quiet_s10"
+  ],
+  "field_recordings": [
+    "20261119T111534Z_busy",
+    "20261119T144453Z_busy"
+  ],
+  "n_windows": 89,
+  "n_blocks": 30,
+  "n_windows_structured": 89,
+  "n_windows_field": 0,
+  "n_windows_field_transfer_test_only": 180,
+  "windows_dropped_missing": 1,
+  "windows_failing_ecg_gate": 4,
+  "coefficients": {
+    "intercept": {
+      "estimate": 25.2223,
+      "se": 2.5559,
+      "ci95": [
+        20.1412,
+        30.3033
+      ],
+      "p": 0.0,
+      "se_block_clustered": 4.3063,
+      "ci95_block_clustered": [
+        16.4149,
+        34.0297
+      ],
+      "p_block_clustered": 0.0
+    },
+    "d_rmssd20_ms": {
+      "estimate": 0.1439,
+      "se": 0.1622,
+      "ci95": [
+        -0.1785,
+        0.4663
+      ],
+      "p": 0.3772,
+      "se_block_clustered": 0.2011,
+      "ci95_block_clustered": [
+        -0.2674,
+        0.5553
+      ],
+      "p_block_clustered": 0.4799
+    },
+    "d_phasic_auc20": {
+      "estimate": 5.9619,
+      "se": 2.3122,
+      "ci95": [
+        1.3655,
+        10.5583
+      ],
+      "p": 0.0116,
+      "se_block_clustered": 2.2879,
+      "ci95_block_clustered": [
+        1.2825,
+        10.6413
+      ],
+      "p_block_clustered": 0.0143
+    }
+  },
+  "fit": {
+    "r2": 0.076,
+    "r2_adj": 0.054,
+    "rmse": 22.16
+  },
+  "loso_cv": {
+    "rmse_model": 23.53,
+    "rmse_mean_only": 23.6,
+    "r2_out_of_sample": 0.006,
+    "pearson_r_pred_vs_actual": 0.131,
+    "by_held_out_source": {
+      "20261115T191819Z_moderate_s04": {
+        "rmse_model": 33.72,
+        "rmse_mean_only": 36.23
+      },
+      "20261117T210326Z_quiet_s01": {
+        "rmse_model": 19.82,
+        "rmse_mean_only": 19.16
+      },
+      "20261117T211257Z_quiet_s02": {
+        "rmse_model": 24.35,
+        "rmse_mean_only": 24.99
+      },
+      "20261117T212227Z_moderate_s03": {
+        "rmse_model": 15.87,
+        "rmse_mean_only": 13.54
+      },
+      "20261117T213130Z_quiet_s05": {
+        "rmse_model": 20.2,
+        "rmse_mean_only": 19.35
+      },
+      "20261119T105829Z_busy_s06": {
+        "rmse_model": 21.24,
+        "rmse_mean_only": 16.77
+      },
+      "20261125T154258Z_quiet_s07": {
+        "rmse_model": 14.7,
+        "rmse_mean_only": 17.16
+      },
+      "20261125T155217Z_quiet_s08": {
+        "rmse_model": 14.1,
+        "rmse_mean_only": 16.13
+      },
+      "20261125T160212Z_quiet_s09": {
+        "rmse_model": 16.93,
+        "rmse_mean_only": 15.95
+      },
+      "20261127T154531Z_quiet_s10": {
+        "rmse_model": 40.1,
+        "rmse_mean_only": 40.32
+      }
+    }
+  },
+  "structured_only_coefficients": {
+    "intercept": 25.2223,
+    "d_rmssd20_ms": 0.1439,
+    "d_phasic_auc20": 5.9619
+  },
+  "structured_to_field_transfer": {
+    "rmse_model": 23.5,
+    "rmse_mean_only": 24.52,
+    "mean_predicted": 23.6,
+    "mean_actual": 29.6,
+    "pearson_r_pred_vs_actual": 0.362,
+    "n_windows": 180,
+    "n_blocks": 12
+  },
+  "augmented_comparison": {
+    "note": "SYNTHETIC noise-augmented copies added to TRAINING folds only, never from the held-out source; test folds are real data only. Not the reported model.",
+    "synthetic_sessions": [
+      "20261115T191819Z_moderate_s04_noisy_24dB",
+      "20261117T210326Z_quiet_s01_noisy_18dB",
+      "20261117T211257Z_quiet_s02_noisy_12dB",
+      "20261117T212227Z_moderate_s03_noisy_06dB",
+      "20261117T213130Z_quiet_s05_noisy_00dB",
+      "20261119T105829Z_busy_s06_noisy_24dB",
+      "20261125T154258Z_quiet_s07_noisy_18dB",
+      "20261125T155217Z_quiet_s08_noisy_12dB",
+      "20261125T160212Z_quiet_s09_noisy_06dB"
+    ],
+    "n_synthetic_windows": 55,
+    "loso_cv": {
+      "rmse_model": 23.3,
+      "rmse_mean_only": 23.6,
+      "r2_out_of_sample": 0.026,
+      "pearson_r_pred_vs_actual": 0.01,
+      "by_held_out_source": {
+        "20261115T191819Z_moderate_s04": {
+          "rmse_model": 36.06,
+          "rmse_mean_only": 36.23
+        },
+        "20261117T210326Z_quiet_s01": {
+          "rmse_model": 16.41,
+          "rmse_mean_only": 19.16
+        },
+        "20261117T211257Z_quiet_s02": {
+          "rmse_model": 24.58,
+          "rmse_mean_only": 24.99
+        },
+        "20261117T212227Z_moderate_s03": {
+          "rmse_model": 14.65,
+          "rmse_mean_only": 13.54
+        },
+        "20261117T213130Z_quiet_s05": {
+          "rmse_model": 19.71,
+          "rmse_mean_only": 19.35
+        },
+        "20261119T105829Z_busy_s06": {
+          "rmse_model": 18.02,
+          "rmse_mean_only": 16.77
+        },
+        "20261125T154258Z_quiet_s07": {
+          "rmse_model": 15.43,
+          "rmse_mean_only": 17.16
+        },
+        "20261125T155217Z_quiet_s08": {
+          "rmse_model": 14.68,
+          "rmse_mean_only": 16.13
+        },
+        "20261125T160212Z_quiet_s09": {
+          "rmse_model": 16.82,
+          "rmse_mean_only": 15.95
+        },
+        "20261127T154531Z_quiet_s10": {
+          "rmse_model": 39.96,
+          "rmse_mean_only": 40.32
+        }
+      }
+    },
+    "point_estimates_real_plus_synthetic": {
+      "intercept": 25.1461,
+      "d_rmssd20_ms": 0.0768,
+      "d_phasic_auc20": 3.6466
+    }
+  },
+  "baseline_rows_rtlx0": 0,
+  "excluded_recordings": {},
+  "feedback": {
+    "source": "data/raw/feedback/load_rows.csv",
+    "used": true,
+    "rows": 0,
+    "ratings": 0,
+    "sessions": []
+  },
+  "loso_cv_rated_rows_only": null,
+  "features": {
+    "rr_range_ms": "max - min of valid RR intervals (ms) ending in the 10 s window (ECG-gated, >= 5 RR)",
+    "gsr_range": "max - min of phasic GSR (session z-units) in the 10 s window",
+    "baseline_rows": "range10 only: rest-baseline windows (n-back baseline phase, field 3 min rest) added as rows with RTLX = 0 (assumption: rest = no load; never rated)",
+    "d_rmssd_ms": "RMSSD (ms) of a 10 s window minus the baseline-rest mean (structured: own session; field: most recent same-day structured session)",
+    "d_rmssd20_ms": "RMSSD (ms) over the 20 s HRV span containing the 10 s window (aligned pairs, see hrv_spans) minus the mean of 20 s baseline spans",
+    "d_phasic_auc": "positive-phasic AUC (z-units x s) of a 10 s window minus the same baseline",
+    "d_hr20_bpm": "median heart rate (bpm) from valid, ECG-gated RR intervals over the 20 s span minus the mean of the 20 s baseline-span values",
+    "d_phasic_auc20": "positive-phasic AUC (z-units x s) over the same 20 s span minus the mean of 20 s baseline spans",
+    "target": "4-scale RTLX (mental, performance, effort, frustration), 0-100: one per n-back block, or one per 5 min field check-in period"
+  },
+  "parameters": {
+    "window_ms": 10000,
+    "min_rr_per_window": 5,
+    "ecg_quality_gate": true,
+    "pt_band_hz": [
+      5.0,
+      15.0
+    ],
+    "pt_integration_s": 0.15,
+    "rr_limits_ms": [
+      300.0,
+      2000.0
+    ],
+    "rr_max_rel_change": 0.2,
+    "gsr_highpass_hz": 0.05,
+    "gsr_sign_fixed": -1
+  },
+  "qc": {
+    "20261115T191819Z_moderate_s04": {
+      "r_peaks": 655,
+      "rr_rejected_pct": 18.3,
+      "median_hr_bpm": 61.7,
+      "baseline_rmssd_ms": 70.4,
+      "baseline_rmssd20_ms": 73.2,
+      "baseline_phasic_auc": 0.029,
+      "baseline_phasic_auc20": 0.058,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -0.34,
+      "windows_failing_ecg_gate": 3
+    },
+    "20261117T210326Z_quiet_s01": {
+      "r_peaks": 698,
+      "rr_rejected_pct": 10.3,
+      "median_hr_bpm": 73.9,
+      "baseline_rmssd_ms": 74.3,
+      "baseline_rmssd20_ms": 76.9,
+      "baseline_phasic_auc": 0.174,
+      "baseline_phasic_auc20": 0.349,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -4.88,
+      "windows_failing_ecg_gate": 1
+    },
+    "20261117T211257Z_quiet_s02": {
+      "r_peaks": 642,
+      "rr_rejected_pct": 5.6,
+      "median_hr_bpm": 71.4,
+      "baseline_rmssd_ms": 57.8,
+      "baseline_rmssd20_ms": 58.7,
+      "baseline_phasic_auc": 0.104,
+      "baseline_phasic_auc20": 0.208,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -4.69,
+      "windows_failing_ecg_gate": 1
+    },
+    "20261117T212227Z_moderate_s03": {
+      "r_peaks": 633,
+      "rr_rejected_pct": 1.7,
+      "median_hr_bpm": 72.8,
+      "baseline_rmssd_ms": 40.0,
+      "baseline_rmssd20_ms": 41.0,
+      "baseline_phasic_auc": 0.059,
+      "baseline_phasic_auc20": 0.117,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -5.63,
+      "windows_failing_ecg_gate": 2
+    },
+    "20261117T213130Z_quiet_s05": {
+      "r_peaks": 630,
+      "rr_rejected_pct": 2.7,
+      "median_hr_bpm": 72.5,
+      "baseline_rmssd_ms": 33.6,
+      "baseline_rmssd20_ms": 33.8,
+      "baseline_phasic_auc": 0.133,
+      "baseline_phasic_auc20": 0.266,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -4.99,
+      "windows_failing_ecg_gate": 0
+    },
+    "20261119T105829Z_busy_s06": {
+      "r_peaks": 760,
+      "rr_rejected_pct": 3.6,
+      "median_hr_bpm": 82.9,
+      "baseline_rmssd_ms": 40.1,
+      "baseline_rmssd20_ms": 44.2,
+      "baseline_phasic_auc": 0.559,
+      "baseline_phasic_auc20": 1.118,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -2.9,
+      "windows_failing_ecg_gate": 0
+    },
+    "20261125T154258Z_quiet_s07": {
+      "r_peaks": 720,
+      "rr_rejected_pct": 0.8,
+      "median_hr_bpm": 78.5,
+      "baseline_rmssd_ms": 29.2,
+      "baseline_rmssd20_ms": 29.3,
+      "baseline_phasic_auc": 0.311,
+      "baseline_phasic_auc20": 0.623,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -4.3,
+      "windows_failing_ecg_gate": 0
+    },
+    "20261125T155217Z_quiet_s08": {
+      "r_peaks": 724,
+      "rr_rejected_pct": 0.8,
+      "median_hr_bpm": 76.9,
+      "baseline_rmssd_ms": 26.9,
+      "baseline_rmssd20_ms": 26.7,
+      "baseline_phasic_auc": 0.239,
+      "baseline_phasic_auc20": 0.478,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -3.87,
+      "windows_failing_ecg_gate": 0
+    },
+    "20261125T160212Z_quiet_s09": {
+      "r_peaks": 739,
+      "rr_rejected_pct": 3.1,
+      "median_hr_bpm": 79.4,
+      "baseline_rmssd_ms": 26.2,
+      "baseline_rmssd20_ms": 26.3,
+      "baseline_phasic_auc": 0.082,
+      "baseline_phasic_auc20": 0.164,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": 1,
+      "gsr_sign_skew": 0.92,
+      "windows_failing_ecg_gate": 0
+    },
+    "20261127T154531Z_quiet_s10": {
+      "r_peaks": 691,
+      "rr_rejected_pct": 0.3,
+      "median_hr_bpm": 76.1,
+      "baseline_rmssd_ms": 33.2,
+      "baseline_rmssd20_ms": 33.8,
+      "baseline_phasic_auc": 0.055,
+      "baseline_phasic_auc20": 0.109,
+      "gsr_sign": -1,
+      "gsr_estimated_sign": -1,
+      "gsr_sign_skew": -4.38,
+      "windows_failing_ecg_gate": 0
+    },
+    "20261119T111534Z_busy": {
+      "baseline_reference": "20261119T105829Z_busy_s06",
+      "periods_rated": 7,
+      "windows": 209,
+      "windows_failing_ecg_gate": 12,
+      "gsr_scaled_by_reference_sd": 2324.6
+    },
+    "20261119T144453Z_busy": {
+      "baseline_reference": "own_rest_baseline",
+      "periods_rated": 5,
+      "windows": 166,
+      "windows_failing_ecg_gate": 2,
+      "gsr_scaled_by_reference_sd": "own"
+    }
+  },
+  "caveats": [
+    "Effective n = number of blocks/periods; windows within one share a label.",
+    "Single participant; not generalisable.",
+    "Field deltas use a same-day session baseline and that session's GSR SD (approximation).",
+    "ECG-gate-failing 10 s windows give no RR (a 20 s HRV span uses its passing half only).",
+    "Pico clock ~0.77 s behind laptop: window edges shifted by <1 s."
+  ]
+}

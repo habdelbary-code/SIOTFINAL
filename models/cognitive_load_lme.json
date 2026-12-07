@@ -1,0 +1,17 @@
+{
+  "equation": "RTLX = 30.51 \u2212 0.125 \u00d7 \u0394RMSSD20 (ms) + 3.225 \u00d7 \u0394phasicAUC20  (population)",
+  "equation_hanzada": "RTLX = 24.67 \u2212 0.125 \u00d7 \u0394RMSSD20 (ms) + 3.225 \u00d7 \u0394phasicAUC20",
+  "trained_on": "21 MAUS people + all 10 n-back sessions: 1968 twenty-second spans",
+  "fitted_utc": "2026-11-30T15:55:20Z",
+  "random_intercept_sd": 15.59,
+  "coefficients": {
+    "intercept": 30.5095,
+    "d_rmssd20_ms": -0.1252,
+    "d_phasic_auc20": 3.2249
+  },
+  "random_intercepts": {
+    "Hanzada": -5.84
+  },
+  "used_live": "population version, chosen by Hanzada 2026-11-30 (app/config.LOAD_MODEL_PATH)",
+  "details": "analysis/results/cognitive_load_lme.json"
+}

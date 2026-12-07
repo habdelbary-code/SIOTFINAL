@@ -1,0 +1,106 @@
+{
+  "run_utc": "2026-11-30T15:55:20Z",
+  "script": "analysis/fit_cognitive_load_lme.py",
+  "formula": "rtlx ~ d_rmssd20_ms + d_phasic_auc20 + (1 | person)",
+  "fit": "REML, statsmodels MixedLM",
+  "full_fit": {
+    "fixed_effects": {
+      "Intercept": {
+        "estimate": 30.5095,
+        "se": 3.3628,
+        "p": 0.0,
+        "ci95": [
+          23.9185,
+          37.1004
+        ]
+      },
+      "d_rmssd20_ms": {
+        "estimate": -0.1252,
+        "se": 0.0303,
+        "p": 0.0,
+        "ci95": [
+          -0.1846,
+          -0.0658
+        ]
+      },
+      "d_phasic_auc20": {
+        "estimate": 3.2249,
+        "se": 0.8037,
+        "p": 0.0001,
+        "ci95": [
+          1.6497,
+          4.8
+        ]
+      }
+    },
+    "random_intercept_sd": 15.59,
+    "residual_sd": 21.47,
+    "icc_person": 0.345,
+    "r2_marginal": 0.013,
+    "r2_conditional": 0.354,
+    "her_random_intercept": -5.84,
+    "people": 22,
+    "spans": 1968,
+    "converged": true
+  },
+  "own_leave_one_session_out_per_block": {
+    "with her random intercept": {
+      "n": 30,
+      "rmse": 22.98,
+      "rmse_group_average": 23.51,
+      "r2_vs_group_average": 0.044,
+      "pearson_r": 0.069,
+      "mean_predicted": 26.0,
+      "mean_rated": 25.8,
+      "rmse_minus_group_average_ci95": [
+        -1.17,
+        0.02
+      ]
+    },
+    "fixed effects only (as a new user)": {
+      "n": 30,
+      "rmse": 23.32,
+      "rmse_group_average": 23.51,
+      "r2_vs_group_average": 0.015,
+      "pearson_r": 0.207,
+      "mean_predicted": 31.8,
+      "mean_rated": 25.8,
+      "rmse_minus_group_average_ci95": [
+        -1.75,
+        1.61
+      ]
+    }
+  },
+  "maus_leave_one_person_out_per_block": {
+    "n": 126,
+    "rmse": 26.98,
+    "rmse_group_average": 26.9,
+    "r2_vs_group_average": -0.006,
+    "pearson_r": -0.152,
+    "mean_predicted": 31.1,
+    "mean_rated": 31.4,
+    "rmse_minus_group_average_ci95": [
+      -0.38,
+      0.52
+    ]
+  },
+  "field_check_per_period": {
+    "n": 12,
+    "rmse": 25.51,
+    "rmse_group_average": 24.55,
+    "r2_vs_group_average": -0.08,
+    "pearson_r": -0.387,
+    "mean_predicted": 25.1,
+    "mean_rated": 29.6,
+    "rmse_minus_group_average_ci95": [
+      -0.13,
+      1.83
+    ]
+  },
+  "live_model_rmse_same_tests": {
+    "own leave-one-session-out": 22.89,
+    "field check": 22.83
+  },
+  "fit_warnings": [],
+  "decisions_by": "Hanzada (2026-11-30): MAUS + own n-back; dRMSSD20 + dPhasicAUC20; random intercept per person; statsmodels"
+}

@@ -1,0 +1,18 @@
+# Runtime dependencies (laptop, CPython in .venv). Pinned to the versions installed
+# and tested in .venv. Dev/test tools: requirements-dev.txt.
+# Install:  python -m pip install -r app/requirements.txt -r requirements-dev.txt
+# Not listed on purpose: pathlib and datetime (standard library -- the PyPI packages of
+# those names are unrelated/obsolete), and MicroPython modules used on the Pico only.
+
+# --- Signal processing and analysis (app/processing, analysis/) ---
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2          # analysis figures, app/tools/gsr_live_plot.py
+
+# --- Live system: MQTT -> QuestDB -> predictor -> dashboard ---
+paho-mqtt==2.1.0            # MQTT over mutual TLS (bridge, recorders, fake Pico)
+questdb==6.0.1              # ILP-over-HTTP sample ingest (app/acquisition/mqtt_bridge.py)
+psycopg2-binary==2.9.13     # QuestDB queries over the Postgres wire protocol
+dash==4.5.0                 # live dashboard + session/continuous recorders
+plotly==7.1.0               # dashboard charts (also a Dash dependency)
+

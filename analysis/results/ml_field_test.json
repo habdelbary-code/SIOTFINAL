@@ -1,0 +1,384 @@
+{
+  "run_utc": "2026-11-27T16:32:32Z",
+  "script": "analysis/ml_field_test.py",
+  "features": [
+    "d_rmssd20_ms",
+    "d_phasic_auc20"
+  ],
+  "target": "4-scale RTLX",
+  "training": {
+    "people": 22,
+    "spans": 1968,
+    "weighting": "equal per person",
+    "training_average_rtlx": 31.27
+  },
+  "settings": {
+    "random forest": "300 trees, min_samples_leaf 20",
+    "gradient boosting": "300 trees, learning rate 0.05, depth 3, min_samples_leaf 20, subsample 0.8",
+    "k-nearest neighbours": "k 50, inputs standardised on training data",
+    "seed": 0
+  },
+  "field_recordings": {
+    "20261119T111534Z_busy": 105,
+    "20261119T144453Z_busy": 75
+  },
+  "results_per_period": {
+    "linear regression": {
+      "20261119T111534Z_busy": {
+        "periods": 7,
+        "rmse": 22.28,
+        "rmse_training_average": 22.19,
+        "r2_vs_training_average": -0.009,
+        "pearson_r": 0.583,
+        "mean_predicted": 31.5,
+        "mean_rated": 9.8,
+        "predicted_by_period": [
+          32.3,
+          30.0,
+          30.3,
+          31.3,
+          32.2,
+          31.8,
+          32.6
+        ],
+        "rated_by_period": [
+          3.8,
+          6.2,
+          5.0,
+          7.5,
+          11.2,
+          13.8,
+          21.2
+        ]
+      },
+      "20261119T144453Z_busy": {
+        "periods": 5,
+        "rmse": 27.61,
+        "rmse_training_average": 26.99,
+        "r2_vs_training_average": -0.047,
+        "pearson_r": -0.438,
+        "mean_predicted": 30.6,
+        "mean_rated": 57.2,
+        "predicted_by_period": [
+          30.9,
+          30.9,
+          30.4,
+          30.6,
+          30.5
+        ],
+        "rated_by_period": [
+          46.2,
+          56.2,
+          53.8,
+          62.5,
+          67.5
+        ]
+      },
+      "both recordings": {
+        "periods": 12,
+        "rmse": 24.64,
+        "rmse_training_average": 24.3,
+        "r2_vs_training_average": -0.028,
+        "pearson_r": -0.407,
+        "mean_predicted": 31.1,
+        "mean_rated": 29.6,
+        "predicted_by_period": [
+          32.3,
+          30.0,
+          30.3,
+          31.3,
+          32.2,
+          31.8,
+          32.6,
+          30.9,
+          30.9,
+          30.4,
+          30.6,
+          30.5
+        ],
+        "rated_by_period": [
+          3.8,
+          6.2,
+          5.0,
+          7.5,
+          11.2,
+          13.8,
+          21.2,
+          46.2,
+          56.2,
+          53.8,
+          62.5,
+          67.5
+        ]
+      }
+    },
+    "random forest": {
+      "20261119T111534Z_busy": {
+        "periods": 7,
+        "rmse": 21.97,
+        "rmse_training_average": 22.19,
+        "r2_vs_training_average": 0.019,
+        "pearson_r": 0.448,
+        "mean_predicted": 31.2,
+        "mean_rated": 9.8,
+        "predicted_by_period": [
+          32.1,
+          28.4,
+          28.8,
+          31.2,
+          32.3,
+          33.7,
+          31.6
+        ],
+        "rated_by_period": [
+          3.8,
+          6.2,
+          5.0,
+          7.5,
+          11.2,
+          13.8,
+          21.2
+        ]
+      },
+      "20261119T144453Z_busy": {
+        "periods": 5,
+        "rmse": 29.17,
+        "rmse_training_average": 26.99,
+        "r2_vs_training_average": -0.168,
+        "pearson_r": 0.491,
+        "mean_predicted": 28.9,
+        "mean_rated": 57.2,
+        "predicted_by_period": [
+          27.0,
+          31.4,
+          27.9,
+          28.2,
+          29.8
+        ],
+        "rated_by_period": [
+          46.2,
+          56.2,
+          53.8,
+          62.5,
+          67.5
+        ]
+      },
+      "both recordings": {
+        "periods": 12,
+        "rmse": 25.23,
+        "rmse_training_average": 24.3,
+        "r2_vs_training_average": -0.077,
+        "pearson_r": -0.443,
+        "mean_predicted": 30.2,
+        "mean_rated": 29.6,
+        "predicted_by_period": [
+          32.1,
+          28.4,
+          28.8,
+          31.2,
+          32.3,
+          33.7,
+          31.6,
+          27.0,
+          31.4,
+          27.9,
+          28.2,
+          29.8
+        ],
+        "rated_by_period": [
+          3.8,
+          6.2,
+          5.0,
+          7.5,
+          11.2,
+          13.8,
+          21.2,
+          46.2,
+          56.2,
+          53.8,
+          62.5,
+          67.5
+        ]
+      }
+    },
+    "gradient boosting": {
+      "20261119T111534Z_busy": {
+        "periods": 7,
+        "rmse": 21.77,
+        "rmse_training_average": 22.19,
+        "r2_vs_training_average": 0.037,
+        "pearson_r": -0.132,
+        "mean_predicted": 30.7,
+        "mean_rated": 9.8,
+        "predicted_by_period": [
+          33.3,
+          28.2,
+          29.0,
+          30.8,
+          31.8,
+          32.8,
+          28.9
+        ],
+        "rated_by_period": [
+          3.8,
+          6.2,
+          5.0,
+          7.5,
+          11.2,
+          13.8,
+          21.2
+        ]
+      },
+      "20261119T144453Z_busy": {
+        "periods": 5,
+        "rmse": 29.39,
+        "rmse_training_average": 26.99,
+        "r2_vs_training_average": -0.186,
+        "pearson_r": 0.575,
+        "mean_predicted": 28.6,
+        "mean_rated": 57.2,
+        "predicted_by_period": [
+          26.9,
+          30.7,
+          27.5,
+          28.0,
+          29.9
+        ],
+        "rated_by_period": [
+          46.2,
+          56.2,
+          53.8,
+          62.5,
+          67.5
+        ]
+      },
+      "both recordings": {
+        "periods": 12,
+        "rmse": 25.23,
+        "rmse_training_average": 24.3,
+        "r2_vs_training_average": -0.077,
+        "pearson_r": -0.459,
+        "mean_predicted": 29.8,
+        "mean_rated": 29.6,
+        "predicted_by_period": [
+          33.3,
+          28.2,
+          29.0,
+          30.8,
+          31.8,
+          32.8,
+          28.9,
+          26.9,
+          30.7,
+          27.5,
+          28.0,
+          29.9
+        ],
+        "rated_by_period": [
+          3.8,
+          6.2,
+          5.0,
+          7.5,
+          11.2,
+          13.8,
+          21.2,
+          46.2,
+          56.2,
+          53.8,
+          62.5,
+          67.5
+        ]
+      }
+    },
+    "k-nearest neighbours (k=50)": {
+      "20261119T111534Z_busy": {
+        "periods": 7,
+        "rmse": 23.91,
+        "rmse_training_average": 22.19,
+        "r2_vs_training_average": -0.161,
+        "pearson_r": 0.549,
+        "mean_predicted": 33.2,
+        "mean_rated": 9.8,
+        "predicted_by_period": [
+          33.5,
+          30.2,
+          29.9,
+          34.8,
+          33.7,
+          36.1,
+          34.4
+        ],
+        "rated_by_period": [
+          3.8,
+          6.2,
+          5.0,
+          7.5,
+          11.2,
+          13.8,
+          21.2
+        ]
+      },
+      "20261119T144453Z_busy": {
+        "periods": 5,
+        "rmse": 30.46,
+        "rmse_training_average": 26.99,
+        "r2_vs_training_average": -0.274,
+        "pearson_r": 0.193,
+        "mean_predicted": 27.6,
+        "mean_rated": 57.2,
+        "predicted_by_period": [
+          26.5,
+          30.3,
+          27.0,
+          26.4,
+          28.1
+        ],
+        "rated_by_period": [
+          46.2,
+          56.2,
+          53.8,
+          62.5,
+          67.5
+        ]
+      },
+      "both recordings": {
+        "periods": 12,
+        "rmse": 26.83,
+        "rmse_training_average": 24.3,
+        "r2_vs_training_average": -0.219,
+        "pearson_r": -0.734,
+        "mean_predicted": 30.9,
+        "mean_rated": 29.6,
+        "predicted_by_period": [
+          33.5,
+          30.2,
+          29.9,
+          34.8,
+          33.7,
+          36.1,
+          34.4,
+          26.5,
+          30.3,
+          27.0,
+          26.4,
+          28.1
+        ],
+        "rated_by_period": [
+          3.8,
+          6.2,
+          5.0,
+          7.5,
+          11.2,
+          13.8,
+          21.2,
+          46.2,
+          56.2,
+          53.8,
+          62.5,
+          67.5
+        ]
+      }
+    }
+  },
+  "decisions_by": "Hanzada (2026-11-27): compare several models, equal per person, fixed settings, periods only"
+}

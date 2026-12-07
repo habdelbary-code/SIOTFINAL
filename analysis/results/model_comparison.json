@@ -1,0 +1,97 @@
+{
+  "run_utc": "2026-12-05T22:31:15Z",
+  "script": "analysis/compare_models.py",
+  "note": "Real data for fitting and scoring; noise drift uses SYNTHETIC copies.",
+  "results": {
+    "option1_hrv20_gsr20": {
+      "features": [
+        "d_rmssd20_ms",
+        "d_phasic_auc20"
+      ],
+      "train_rows": 269,
+      "train_rest_rows_rtlx0": 0,
+      "coefficients": {
+        "intercept": {
+          "estimate": 32.4315,
+          "p_block_clustered": 0.0
+        },
+        "d_rmssd20_ms": {
+          "estimate": 0.6826,
+          "p_block_clustered": 0.0004
+        },
+        "d_phasic_auc20": {
+          "estimate": 3.6385,
+          "p_block_clustered": 0.1229
+        }
+      },
+      "in_sample_r2": 0.23,
+      "loro_window_rated": {
+        "rmse": 28.28,
+        "rmse_mean_only": 31.88,
+        "r2_vs_mean_only": 0.213,
+        "n_windows": 269
+      },
+      "loro_block_rated": {
+        "rmse": 25.75,
+        "rmse_mean_only": 27.28,
+        "r_pred_vs_rtlx": -0.064,
+        "within_recording_r": 0.399,
+        "n_blocks": 42
+      },
+      "recordings_beating_mean_only": "5/12",
+      "nback_to_field_transfer": {
+        "rmse": 23.5,
+        "r": 0.362,
+        "mean_pred": 23.6,
+        "mean_actual": 29.6
+      },
+      "synthetic_noise_drift_mean_abs": 7.82,
+      "synthetic_windows_matched": 55
+    },
+    "option2_range10": {
+      "features": [
+        "rr_range_ms",
+        "gsr_range"
+      ],
+      "train_rows": 594,
+      "train_rest_rows_rtlx0": 75,
+      "coefficients": {
+        "intercept": {
+          "estimate": 27.4652,
+          "p_block_clustered": 0.0001
+        },
+        "rr_range_ms": {
+          "estimate": -0.0188,
+          "p_block_clustered": 0.448
+        },
+        "gsr_range": {
+          "estimate": -1.2853,
+          "p_block_clustered": 0.7683
+        }
+      },
+      "in_sample_r2": 0.004,
+      "loro_window_rated": {
+        "rmse": 31.13,
+        "rmse_mean_only": 30.08,
+        "r2_vs_mean_only": -0.072,
+        "n_windows": 519
+      },
+      "loro_block_rated": {
+        "rmse": 27.31,
+        "rmse_mean_only": 26.3,
+        "r_pred_vs_rtlx": -0.603,
+        "within_recording_r": -0.193,
+        "n_blocks": 42
+      },
+      "recordings_beating_mean_only": "2/12",
+      "nback_to_field_transfer": {
+        "rmse": 27.81,
+        "r": -0.257,
+        "mean_pred": 20.1,
+        "mean_actual": 30.2
+      },
+      "synthetic_noise_drift_mean_abs": 0.99,
+      "synthetic_windows_matched": 132
+    }
+  }
+}

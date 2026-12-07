@@ -1,0 +1,10 @@
+{
+  "equation": "fatigue = start rating + 1.578 × time on task (min)",
+  "trained_on": "all training data: 12 rated 5-min periods from 2 field recordings",
+  "fitted_utc": "2026-12-05T22:31:05Z",
+  "coefficients": {
+    "time_on_task_min": 1.5783
+  },
+  "fallback_start_rating": 1.03,
+  "details": "analysis/results/fatigue_lr_fit.json"
+}

@@ -1,0 +1,111 @@
+{
+  "model": "mental_fatigue (0-100) = fatigue_start + b * time_on_task_min",
+  "use": "fatigue_start = the user's fatigue rating when the session starts (dashboard, stored on the QuestDB 'start' event); if missing, baseline.fallback_when_missing is used",
+  "fit_method": "OLS with one intercept per recording (fixed effects) and one shared slope",
+  "training_data": "field recordings only (no n-back sessions, no dashboard feedback)",
+  "fitted_utc": "2026-12-05T22:31:05Z",
+  "script": "analysis/fit_fatigue_lr.py",
+  "synthetic": false,
+  "recordings": [
+    "20261119T111534Z_busy",
+    "20261119T144453Z_busy"
+  ],
+  "n_periods": 12,
+  "time_on_task_range_min": [
+    2.5,
+    32.51
+  ],
+  "coefficients": {
+    "time_on_task_min": {
+      "estimate": 1.5783,
+      "se": 0.1699,
+      "ci95": [
+        1.1939,
+        1.9626
+      ],
+      "p": 7e-06
+    }
+  },
+  "baseline": {
+    "source": "start rating (dashboard)",
+    "recording_intercepts": {
+      "20261119T111534Z_busy": 3.8,
+      "20261119T144453Z_busy": -1.73
+    },
+    "fallback_when_missing": 1.03,
+    "fallback_note": "mean fitted starting fatigue of the training recordings"
+  },
+  "fit": {
+    "within_recording_r2": 0.906,
+    "rmse": 4.54,
+    "residual_df": 9
+  },
+  "held_out_anchored": {
+    "rmse_anchored_slope": 5.58,
+    "rmse_anchored_no_slope": 25.84,
+    "rmse_pooled_previous_model": 7.7,
+    "n_predicted": 10,
+    "note": "anchor = held-out recording's first rating; later ratings predicted"
+  },
+  "time_definition": "minutes of recording before the period midpoint (check-ins and pauses excluded)",
+  "rmssd_tested_not_used": {
+    "time_definition": "minutes of recording before the period midpoint (check-ins and pauses excluded)",
+    "corr_rmssd_time": -0.311,
+    "models": {
+      "rmssd_only": {
+        "rmssd_coef": -0.788,
+        "rmssd_p": 0.348,
+        "time_coef": null,
+        "time_p": null,
+        "r2": 0.088,
+        "r2_adj": -0.003,
+        "lopo_rmse": 17.7,
+        "loro_rmse": 25.18
+      },
+      "time_only": {
+        "rmssd_coef": null,
+        "rmssd_p": null,
+        "time_coef": 1.657,
+        "time_p": 0.0,
+        "r2": 0.895,
+        "r2_adj": 0.884,
+        "lopo_rmse": 6.03,
+        "loro_rmse": 7.35
+      },
+      "rmssd_plus_time": {
+        "rmssd_coef": -0.01,
+        "rmssd_p": 0.974,
+        "time_coef": 1.655,
+        "time_p": 0.0,
+        "r2": 0.895,
+        "r2_adj": 0.872,
+        "lopo_rmse": 8.11,
+        "loro_rmse": 8.68
+      }
+    },
+    "mean_only_lopo_rmse": 17.65,
+    "mean_only_loro_rmse": 19.96,
+    "f_test_add_rmssd": {
+      "F": 0.001,
+      "df": [
+        1,
+        9
+      ],
+      "p": 0.974
+    }
+  },
+  "parameters": {
+    "period_s": 300,
+    "window_ms": 10000,
+    "min_gate_coverage": 0.5,
+    "min_rr_pairs": 30,
+    "ecg_quality_gate": true
+  },
+  "caveats": [
+    "Two field recordings, single participant: pilot only.",
+    "Fatigue is a single 0-100 self-rating (not a validated instrument).",
+    "Periods are consecutive within a recording, so they are not fully independent.",
+    "Field ratings cover 'the last 5 minutes'; the live start rating is 'right now'.",
+    "Linear rise only: the model cannot represent recovery during breaks (time on task pauses)."
+  ]
+}

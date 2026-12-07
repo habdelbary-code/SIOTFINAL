@@ -1,0 +1,105 @@
+{
+  "run_utc": "2026-11-27T16:06:14Z",
+  "script": "analysis/maus_transfer.py",
+  "dataset": "MAUS (Beh, Wu & Wu 2021), doi:10.21227/q4td-yd35, CC BY 4.0",
+  "maus_participants_used": 21,
+  "maus_excluded": {
+    "003": "no resting recording (no baseline)"
+  },
+  "maus_spans": 1879,
+  "own_sessions": 10,
+  "own_spans": 89,
+  "maus_model": {
+    "equation": "RTLX = 31.14 − 0.062 × ΔRMSSD20 (ms) + 0.806 × ΔphasicAUC20",
+    "coefficients": {
+      "intercept": {
+        "estimate": 31.1442,
+        "se": 0.6293,
+        "ci95": [
+          29.91,
+          32.3784
+        ],
+        "p": 0.0,
+        "se_block_clustered": 2.3556,
+        "ci95_block_clustered": [
+          26.4821,
+          35.8063
+        ],
+        "p_block_clustered": 0.0
+      },
+      "d_rmssd20_ms": {
+        "estimate": -0.0619,
+        "se": 0.034,
+        "ci95": [
+          -0.1287,
+          0.0048
+        ],
+        "p": 0.0688,
+        "se_block_clustered": 0.0916,
+        "ci95_block_clustered": [
+          -0.2432,
+          0.1193
+        ],
+        "p_block_clustered": 0.5
+      },
+      "d_phasic_auc20": {
+        "estimate": 0.8057,
+        "se": 0.9956,
+        "ci95": [
+          -1.147,
+          2.7584
+        ],
+        "p": 0.4185,
+        "se_block_clustered": 1.9513,
+        "ci95_block_clustered": [
+          -3.0561,
+          4.6675
+        ],
+        "p_block_clustered": 0.6804
+      }
+    },
+    "r2_in_sample": 0.002
+  },
+  "test_on_own_sessions": {
+    "vs_maus_training_mean": {
+      "rmse": 23.64,
+      "rmse_constant": 23.71,
+      "r2_vs_constant": 0.006,
+      "pearson_r": 0.12,
+      "mean_pred": 31.6,
+      "mean_actual": 25.9
+    },
+    "vs_own_mean_oracle": {
+      "rmse": 23.64,
+      "rmse_constant": 23.05,
+      "r2_vs_constant": -0.051,
+      "pearson_r": 0.12,
+      "mean_pred": 31.6,
+      "mean_actual": 25.9
+    }
+  },
+  "maus_slopes_own_intercept_loso": {
+    "rmse": 23.47,
+    "rmse_mean_only_loso": 23.6,
+    "pearson_r": -0.22,
+    "r2_vs_mean_only": 0.011
+  },
+  "own_data_model_loso_same_rows": {
+    "rmse_model": 23.53,
+    "rmse_mean_only": 23.6,
+    "r2_out_of_sample": 0.006,
+    "pearson_r_pred_vs_actual": 0.131
+  },
+  "within_maus_leave_one_participant_out": {
+    "rmse_model": 27.24,
+    "rmse_mean_only": 26.87,
+    "r2_out_of_sample": -0.028,
+    "pearson_r_pred_vs_actual": -0.256
+  },
+  "notes": [
+    "MAUS lowest level is 0-back; own sessions start at 1-back.",
+    "MAUS trials are 5 min (15 spans each); own blocks are 1 min (3 spans).",
+    "Different sensors (ProComp Infiniti vs AD8232 + Grove GSR) and 21 other people vs one person.",
+    "MAUS GSR sign fixed at 'rises with sweat' (21/22 participants by the shape test)."
+  ]
+}

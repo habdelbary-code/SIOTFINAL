@@ -1,0 +1,174 @@
+{
+  "run_utc": "2026-12-05T20:28:32Z",
+  "script": "analysis/compare_feedback_offset.py",
+  "model": "models/cognitive_load_lme.json, population version (live), held-out predictions",
+  "rules": [
+    "none",
+    "last",
+    "mean (K=0)",
+    "shrink K=0.5",
+    "shrink K=1",
+    "shrink K=2",
+    "shrink K=3"
+  ],
+  "live_rule": "shrink K=1",
+  "seed": 0,
+  "results": {
+    "own n-back (leave-one-session-out)": {
+      "sessions": 10,
+      "blocks_corrected": 20,
+      "rmse": {
+        "none": 22.185,
+        "last": 27.196,
+        "mean (K=0)": 31.202,
+        "shrink K=0.5": 27.68,
+        "shrink K=1": 26.068,
+        "shrink K=2": 24.569,
+        "shrink K=3": 23.873
+      },
+      "best_rule": "none",
+      "tests": {
+        "shrink K=1 vs last": {
+          "rmse_difference": -1.128,
+          "ci95": [
+            -3.168,
+            0.403
+          ],
+          "blocks_where_first_is_closer": "14/20",
+          "sessions_where_first_is_better": "7/10",
+          "p_sign_flip": 0.2305,
+          "smallest_possible_p": 0.002,
+          "p_holm": 0.2305
+        },
+        "shrink K=1 vs mean (K=0)": {
+          "rmse_difference": -5.135,
+          "ci95": [
+            -6.756,
+            -3.93
+          ],
+          "blocks_where_first_is_closer": "18/20",
+          "sessions_where_first_is_better": "10/10",
+          "p_sign_flip": 0.002,
+          "smallest_possible_p": 0.002,
+          "p_holm": 0.0059
+        },
+        "shrink K=1 vs none": {
+          "rmse_difference": 3.883,
+          "ci95": [
+            0.592,
+            5.881
+          ],
+          "blocks_where_first_is_closer": "8/20",
+          "sessions_where_first_is_better": "3/10",
+          "p_sign_flip": 0.0684,
+          "smallest_possible_p": 0.002,
+          "p_holm": 0.1367
+        }
+      }
+    },
+    "MAUS (leave-one-person-out)": {
+      "sessions": 21,
+      "blocks_corrected": 105,
+      "rmse": {
+        "none": 27.524,
+        "last": 33.363,
+        "mean (K=0)": 28.158,
+        "shrink K=0.5": 26.743,
+        "shrink K=1": 26.215,
+        "shrink K=2": 25.895,
+        "shrink K=3": 25.87
+      },
+      "best_rule": "shrink K=3",
+      "tests": {
+        "shrink K=1 vs last": {
+          "rmse_difference": -7.149,
+          "ci95": [
+            -10.732,
+            -3.891
+          ],
+          "blocks_where_first_is_closer": "71/105",
+          "sessions_where_first_is_better": "20/21",
+          "p_sign_flip": 0.0,
+          "smallest_possible_p": null,
+          "p_holm": 0.0
+        },
+        "shrink K=1 vs mean (K=0)": {
+          "rmse_difference": -1.943,
+          "ci95": [
+            -2.6,
+            -1.115
+          ],
+          "blocks_where_first_is_closer": "57/105",
+          "sessions_where_first_is_better": "18/21",
+          "p_sign_flip": 0.0006,
+          "smallest_possible_p": null,
+          "p_holm": 0.0012
+        },
+        "shrink K=1 vs none": {
+          "rmse_difference": -1.31,
+          "ci95": [
+            -4.107,
+            1.025
+          ],
+          "blocks_where_first_is_closer": "61/105",
+          "sessions_where_first_is_better": "9/21",
+          "p_sign_flip": 0.3713,
+          "smallest_possible_p": null,
+          "p_holm": 0.3713
+        }
+      }
+    },
+    "field recordings (development check)": {
+      "sessions": 2,
+      "blocks_corrected": 10,
+      "rmse": {
+        "none": 25.367,
+        "last": 5.578,
+        "mean (K=0)": 7.841,
+        "shrink K=0.5": 9.169,
+        "shrink K=1": 10.938,
+        "shrink K=2": 13.615,
+        "shrink K=3": 15.432
+      },
+      "best_rule": "last",
+      "tests": {
+        "shrink K=1 vs last": {
+          "rmse_difference": 5.36,
+          "ci95": [
+            0.876,
+            9.051
+          ],
+          "blocks_where_first_is_closer": "2/10",
+          "sessions_where_first_is_better": "0/2",
+          "p_sign_flip": 0.5,
+          "smallest_possible_p": 0.5,
+          "p_holm": 1.0
+        },
+        "shrink K=1 vs mean (K=0)": {
+          "rmse_difference": 3.097,
+          "ci95": [
+            -0.703,
+            6.029
+          ],
+          "blocks_where_first_is_closer": "4/10",
+          "sessions_where_first_is_better": "1/2",
+          "p_sign_flip": 1.0,
+          "smallest_possible_p": 0.5,
+          "p_holm": 1.0
+        },
+        "shrink K=1 vs none": {
+          "rmse_difference": -14.429,
+          "ci95": [
+            -15.668,
+            -14.429
+          ],
+          "blocks_where_first_is_closer": "10/10",
+          "sessions_where_first_is_better": "2/2",
+          "p_sign_flip": 0.5,
+          "smallest_possible_p": 0.5,
+          "p_holm": 1.0
+        }
+      }
+    }
+  }
+}

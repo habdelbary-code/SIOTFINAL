@@ -1,0 +1,160 @@
+{
+  "run_utc": "2026-11-30T15:09:27Z",
+  "script": "analysis/lme_significance.py",
+  "model": "rtlx ~ d_rmssd20_ms + d_phasic_auc20 + (1 | person)",
+  "alpha": 0.05,
+  "A_slopes_span_level": {
+    "rows": 1968,
+    "wald_reml": {
+      "d_rmssd20_ms": {
+        "estimate": -0.1252,
+        "z": -4.13,
+        "p": 3.63e-05
+      },
+      "d_phasic_auc20": {
+        "estimate": 3.2249,
+        "z": 4.01,
+        "p": 6e-05
+      }
+    },
+    "lr_both_features": {
+      "lr_chi2": 31.52,
+      "df": 2,
+      "p": 1.43e-07
+    },
+    "lr_drop_d_rmssd20_ms": {
+      "lr_chi2": 16.98,
+      "df": 1,
+      "p": 3.78e-05
+    },
+    "lr_drop_d_phasic_auc20": {
+      "lr_chi2": 16.03,
+      "df": 1,
+      "p": 6.24e-05
+    }
+  },
+  "A3_slopes_block_level": {
+    "rows": 156,
+    "wald_reml": {
+      "d_rmssd20_ms": {
+        "estimate": -0.1565,
+        "z": -0.76,
+        "p": 0.444
+      },
+      "d_phasic_auc20": {
+        "estimate": 9.0333,
+        "z": 2.06,
+        "p": 0.0398
+      }
+    },
+    "lr_both_features": {
+      "lr_chi2": 5.1,
+      "df": 2,
+      "p": 0.078
+    },
+    "lr_drop_d_rmssd20_ms": {
+      "lr_chi2": 0.57,
+      "df": 1,
+      "p": 0.452
+    },
+    "lr_drop_d_phasic_auc20": {
+      "lr_chi2": 4.13,
+      "df": 1,
+      "p": 0.0421
+    }
+  },
+  "A4_person_bootstrap_span_level": {
+    "d_rmssd20_ms": {
+      "ci95": [
+        -0.6286,
+        -0.0354
+      ],
+      "p_two_sided": 0.001
+    },
+    "d_phasic_auc20": {
+      "ci95": [
+        -0.4456,
+        7.5055
+      ],
+      "p_two_sided": 0.096
+    },
+    "icc_ci95": [
+      0.197,
+      0.492
+    ],
+    "resamples": 2000
+  },
+  "B_random_intercept": {
+    "span_level": {
+      "lr_chi2": 711.1,
+      "p_boundary_corrected": 5.9e-157
+    },
+    "block_level": {
+      "lr_chi2": 12.1,
+      "p_boundary_corrected": 0.000254
+    }
+  },
+  "C_prediction_tests": [
+    {
+      "test": "her sessions: mixed (with her intercept) vs her average",
+      "units": 10,
+      "rmse_model": 22.98,
+      "rmse_reference": 23.51,
+      "p": 0.1035,
+      "p_holm": 0.5176,
+      "better": "model",
+      "significant_after_holm": false
+    },
+    {
+      "test": "her sessions: mixed (as a new user) vs her average",
+      "units": 10,
+      "rmse_model": 23.32,
+      "rmse_reference": 23.51,
+      "p": 0.8574,
+      "p_holm": 1.0,
+      "better": "model",
+      "significant_after_holm": false
+    },
+    {
+      "test": "her sessions: mixed (with her intercept) vs live model",
+      "units": 10,
+      "rmse_model": 22.98,
+      "rmse_reference": 22.89,
+      "p": 0.8516,
+      "p_holm": 1.0,
+      "better": "reference",
+      "significant_after_holm": false
+    },
+    {
+      "test": "MAUS new person: mixed vs group average",
+      "units": 21,
+      "rmse_model": 26.98,
+      "rmse_reference": 26.9,
+      "p": 0.7433,
+      "p_holm": 1.0,
+      "better": "reference",
+      "significant_after_holm": false
+    },
+    {
+      "test": "field periods: mixed vs her average",
+      "units": 12,
+      "rmse_model": 25.51,
+      "rmse_reference": 24.55,
+      "p": 0.1089,
+      "p_holm": 0.5176,
+      "better": "reference",
+      "significant_after_holm": false
+    },
+    {
+      "test": "field periods: mixed vs live model",
+      "units": 12,
+      "rmse_model": 25.51,
+      "rmse_reference": 22.83,
+      "p": 0.0005,
+      "p_holm": 0.0029,
+      "better": "reference",
+      "significant_after_holm": true
+    }
+  ],
+  "fit_warnings_counted": 2
+}

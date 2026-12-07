@@ -1,0 +1,80 @@
+{
+  "generated_utc": "2026-11-25T21:37:30Z",
+  "script": "analysis/make_break_table.py",
+  "source": "app/config.BREAK_TABLE (Hanzada, 2026-11-25)",
+  "row": "fatigue at the start of the work block; the row at or below it is used",
+  "load_bands": {
+    "low": "< 20",
+    "moderate": "20-50",
+    "high": "> 50"
+  },
+  "fatigue_slope_per_min_for_block_start": 1.5783,
+  "minutes": {
+    "0": {
+      "low": 50,
+      "moderate": 45,
+      "high": 40,
+      "break": 5
+    },
+    "10": {
+      "low": 45,
+      "moderate": 40,
+      "high": 35,
+      "break": 5
+    },
+    "20": {
+      "low": 40,
+      "moderate": 35,
+      "high": 30,
+      "break": 5
+    },
+    "30": {
+      "low": 35,
+      "moderate": 30,
+      "high": 25,
+      "break": 10
+    },
+    "40": {
+      "low": 30,
+      "moderate": 25,
+      "high": 20,
+      "break": 10
+    },
+    "50": {
+      "low": 25,
+      "moderate": 20,
+      "high": 15,
+      "break": 10
+    },
+    "60": {
+      "low": 20,
+      "moderate": 15,
+      "high": 10,
+      "break": 15
+    },
+    "70": {
+      "low": 15,
+      "moderate": 10,
+      "high": 5,
+      "break": 15
+    },
+    "80": {
+      "low": 10,
+      "moderate": 5,
+      "high": 0,
+      "break": 20
+    },
+    "90": {
+      "low": 5,
+      "moderate": 0,
+      "high": 0,
+      "break": 20
+    },
+    "100": {
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "break": 30
+    }
+  }
+}

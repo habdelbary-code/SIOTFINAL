@@ -1,0 +1,426 @@
+{
+  "run_utc": "2026-12-06T15:34:11Z",
+  "script": "analysis/kpi/compute_system_performance.py",
+  "session_id": "20261206T151800Z",
+  "device": [
+    "pico_ecg_gsr"
+  ],
+  "synthetic": false,
+  "segments": [
+    {
+      "name": "baseline",
+      "start_utc_ms": 1796570280430,
+      "end_utc_ms": 1796570460430,
+      "duration_s": 180.0
+    },
+    {
+      "name": "recording_1",
+      "start_utc_ms": 1796570460430,
+      "end_utc_ms": 1796570773912,
+      "duration_s": 313.5
+    },
+    {
+      "name": "break_1",
+      "start_utc_ms": 1796570773912,
+      "end_utc_ms": 1796570908945,
+      "duration_s": 135.0
+    },
+    {
+      "name": "recording_2",
+      "start_utc_ms": 1796570908945,
+      "end_utc_ms": 1796571088928,
+      "duration_s": 180.0
+    }
+  ],
+  "kpi1_acquisition": {
+    "ecg": {
+      "baseline": {
+        "samples": 45000,
+        "duration_s": 180.0,
+        "rate_hz": 250.0,
+        "expected": 45000,
+        "loss_pct": 0.0,
+        "gaps": 0,
+        "gap_total_s": 0.0
+      },
+      "recording_1": {
+        "samples": 78267,
+        "duration_s": 313.5,
+        "rate_hz": 249.67,
+        "expected": 78370,
+        "loss_pct": 0.13,
+        "gaps": 0,
+        "gap_total_s": 0.0
+      },
+      "break_1": {
+        "samples": 62,
+        "duration_s": 135.0,
+        "rate_hz": 0.46,
+        "expected": 33758,
+        "loss_pct": 99.82,
+        "gaps": 0,
+        "gap_total_s": 0.0
+      },
+      "recording_2": {
+        "samples": 44688,
+        "duration_s": 180.0,
+        "rate_hz": 248.29,
+        "expected": 44996,
+        "loss_pct": 0.68,
+        "gaps": 0,
+        "gap_total_s": 0.0
+      }
+    },
+    "gsr": {
+      "baseline": {
+        "samples": 1800,
+        "duration_s": 180.0,
+        "rate_hz": 10.0,
+        "expected": 1800,
+        "loss_pct": 0.0,
+        "gaps": 0,
+        "gap_total_s": 0.0
+      },
+      "recording_1": {
+        "samples": 3123,
+        "duration_s": 313.5,
+        "rate_hz": 9.96,
+        "expected": 3135,
+        "loss_pct": 0.38,
+        "gaps": 0,
+        "gap_total_s": 0.0
+      },
+      "break_1": {
+        "samples": 2,
+        "duration_s": 135.0,
+        "rate_hz": 0.01,
+        "expected": 1350,
+        "loss_pct": 99.85,
+        "gaps": 0,
+        "gap_total_s": 0.0
+      },
+      "recording_2": {
+        "samples": 1779,
+        "duration_s": 180.0,
+        "rate_hz": 9.88,
+        "expected": 1800,
+        "loss_pct": 1.16,
+        "gaps": 0,
+        "gap_total_s": 0.0
+      }
+    },
+    "boundary_loss_samples": {
+      "ecg": [
+        {
+          "edge": "before_pause_start",
+          "at_utc_ms": 1796570773912,
+          "expected": 500,
+          "stored": 396,
+          "lost": 104
+        },
+        {
+          "edge": "after_pause_end",
+          "at_utc_ms": 1796570908945,
+          "expected": 500,
+          "stored": 500,
+          "lost": 0
+        }
+      ],
+      "gsr": [
+        {
+          "edge": "before_pause_start",
+          "at_utc_ms": 1796570773912,
+          "expected": 20,
+          "stored": 8,
+          "lost": 12
+        },
+        {
+          "edge": "after_pause_end",
+          "at_utc_ms": 1796570908945,
+          "expected": 20,
+          "stored": 20,
+          "lost": 0
+        }
+      ]
+    },
+    "target": "ECG 250 Hz, GSR 10 Hz, 0% loss"
+  },
+  "kpi6_responsiveness": {
+    "predictions_total": 81,
+    "intervals_n": 47,
+    "interval_median_s": 10.0,
+    "interval_min_s": 10.0,
+    "interval_max_s": 10.01,
+    "pct_le_10_5_s": 100.0,
+    "predictions_during_break": 14,
+    "load_estimates_during_break": 0,
+    "break_rows_note": "rows written during a break carry fatigue only (cognitive_load empty), by design",
+    "first_row_after_resume_s": 8.9,
+    "first_load_estimate_after_resume_s": 38.9,
+    "first_after_baseline_s": 7.3,
+    "target": "new estimate every <= 10 s"
+  },
+  "kpi7_access": {
+    "run_utc": "2026-12-06T14:53:58Z",
+    "mqtt_no_cert": "connection dropped before CONNACK (Unspecified error)",
+    "mqtt_laptop_cert": "CONNACK: Success",
+    "questdb_no_credentials_http": 401,
+    "questdb_with_credentials_http": 200
+  },
+  "kpi8_minimisation": {
+    "samples_in_break": {
+      "ecg": 62,
+      "gsr": 2
+    },
+    "samples_in_break_detail": {
+      "ecg": {
+        "n": 62,
+        "per_pause": [
+          {
+            "pause_start_utc_ms": 1796570773912,
+            "n": 62,
+            "first_ms_after_pause_start": 134786,
+            "last_ms_before_pause_end": 3,
+            "span_ms": 244
+          }
+        ],
+        "last_sample_before_stop_ms": 1234,
+        "lost_at_stop": 307
+      },
+      "gsr": {
+        "n": 2,
+        "per_pause": [
+          {
+            "pause_start_utc_ms": 1796570773912,
+            "n": 2,
+            "first_ms_after_pause_start": 134882,
+            "last_ms_before_pause_end": 51,
+            "span_ms": 100
+          }
+        ],
+        "last_sample_before_stop_ms": 2134,
+        "lost_at_stop": 20
+      }
+    },
+    "bridge_gate": "store/drop decided on arrival time; state re-read every 0.5 s (app/acquisition/mqtt_bridge.py STATE_REFRESH_S)",
+    "port_bindings": {
+      "9000": {
+        "listening": [
+          "127.0.0.1"
+        ],
+        "docker_published": [
+          "127.0.0.1:9000->9000/tcp"
+        ]
+      },
+      "8812": {
+        "listening": [
+          "127.0.0.1"
+        ],
+        "docker_published": [
+          "127.0.0.1:8812->8812/tcp"
+        ]
+      },
+      "9009": {
+        "listening": "not listening",
+        "docker_published": "not published"
+      },
+      "8050": {
+        "listening": [
+          "127.0.0.1"
+        ],
+        "docker_published": "not published"
+      },
+      "8883": {
+        "listening": [
+          "*"
+        ],
+        "docker_published": [
+          "0.0.0.0:8883->8883/tcp",
+          "[::]:8883->8883/tcp"
+        ]
+      }
+    },
+    "expected": "127.0.0.1 for 9000, 8812, 8050; 9009 not published; 8883 all interfaces"
+  },
+  "kpi9_reproducibility": {
+    "fresh_venv_tests": {
+      "fresh_venv": true,
+      "venv_path": "/private/tmp/claude-501/s/726222178608/scratchpad/siot-fresh-venv",
+      "python": "3.12.16",
+      "os": "Darwin 25.5.0 (arm64)",
+      "pip_install_exit_code": 0,
+      "install_duration_s": 26,
+      "tests_total": 89,
+      "tests_passed": 89,
+      "tests_failed": 0,
+      "tests_exit_code": 0,
+      "duration_s": 22,
+      "failures": [],
+      "failure_reasons": []
+    },
+    "docker_clean_start": {
+      "run_utc": "2026-12-06T14:53:13Z",
+      "steps_followed": "README 'Running the system' step 1: docker compose up -d; python -m app.storage.questdb",
+      "result": "both containers started; QuestDB tables ready (7 tables)",
+      "fresh_start": false,
+      "fresh_start_note": "images were already pulled and the QuestDB volume already existed (volume is never deleted, brief rule), so this checks the documented steps, not a first-ever pull",
+      "images": {
+        "hivemq": "hivemq/hivemq-ce:latest (HiveMQ version 2026.5 in container log; digest sha256:bac6d4d1d815...)",
+        "questdb": "questdb/questdb:8.1.1 (digest sha256:82ef61a3919f...)"
+      },
+      "hivemq_pinned": false,
+      "port_bindings_compose_ps": {
+        "8883": "0.0.0.0 and [::] (all interfaces)",
+        "9000": "127.0.0.1",
+        "8812": "127.0.0.1",
+        "9009": "not published"
+      },
+      "doc_gaps": [
+        "HiveMQ image is :latest, not pinned: a later pull may give a different broker version",
+        "docker compose warns about an orphan container 'sensingandiotrepo-app-1' (old app service, exited 4 weeks ago); README does not mention it. Not removed (needs approval)",
+        "README step 1 does not say Docker Desktop must be running first, or how long QuestDB takes to accept connections (here < 8 s)"
+      ],
+      "os": "macOS 26.5.1",
+      "python_venv": ".venv is Python 3.12.16, matches README (3.12)"
+    }
+  },
+  "signal_quality": {
+    "baseline": {
+      "ecg_pct_at_low_rail": 0.0,
+      "ecg_pct_at_high_rail": 0.0,
+      "ok": true,
+      "detail": "ok"
+    },
+    "recording_1": {
+      "ecg_pct_at_low_rail": 0.0,
+      "ecg_pct_at_high_rail": 0.0
+    },
+    "recording_2": {
+      "ecg_pct_at_low_rail": 0.5,
+      "ecg_pct_at_high_rail": 0.0
+    },
+    "recording_rows_with_load_estimate": "40/49"
+  },
+  "latency": {
+    "batches": 4850,
+    "device": "pico_ecg_gsr",
+    "definition": "batch latency = laptop receive time - Pico timestamp of the LAST sample in the batch; first-sample latency = receive - t0 (adds batch-filling time). Raw: the Pico-laptop clock offset is included, not corrected.",
+    "receive_time_source": "the bridge stores no receive time; a separate subscriber with its own client id logged arrival times (analysis/kpi/latency_logger.py)",
+    "ecg_batches": 4042,
+    "ecg_median_ms": 645.1,
+    "ecg_p95_ms": 688.2,
+    "ecg_min_ms": 634.3,
+    "ecg_max_ms": 1915.0,
+    "ecg_first_sample_median_ms": 841.1,
+    "gsr_batches": 808,
+    "gsr_median_ms": 649.7,
+    "gsr_p95_ms": 693.9,
+    "gsr_min_ms": 640.9,
+    "gsr_max_ms": 1842.6,
+    "gsr_first_sample_median_ms": 1549.7,
+    "clock_offset_note": "Raw values, NOT offset-corrected. They contain network+broker delay plus the Pico-laptop clock offset (earlier estimate: Pico ~0.77 s behind the laptop, which would add ~770 ms). The smallest batch latency observed here is 634.3 ms, below 770 ms, so today's offset differs from that estimate. Delay and offset cannot be separated without a two-way time-sync measurement (e.g. an NTP-style ping between Pico and laptop), which was not done."
+  },
+  "resources": {
+    "actuation": {
+      "samples": 133,
+      "cpu_mean_pct": 0.0,
+      "cpu_max_pct": 0.3,
+      "rss_mean_mb": 26.0,
+      "rss_max_mb": 26.6
+    },
+    "bridge": {
+      "samples": 133,
+      "cpu_mean_pct": 0.2,
+      "cpu_max_pct": 0.5,
+      "rss_mean_mb": 37.0,
+      "rss_max_mb": 46.6
+    },
+    "dashboard": {
+      "samples": 133,
+      "cpu_mean_pct": 0.1,
+      "cpu_max_pct": 2.9,
+      "rss_mean_mb": 141.7,
+      "rss_max_mb": 149.2
+    },
+    "predictor": {
+      "samples": 133,
+      "cpu_mean_pct": 0.0,
+      "cpu_max_pct": 1.5,
+      "rss_mean_mb": 53.2,
+      "rss_max_mb": 69.7
+    },
+    "method": "macOS ps every 5 s (%cpu is a decaying average; RSS in MiB), baseline + recording states",
+    "pico_mem_free": {
+      "status": "not_measured",
+      "reason": "needs a firmware change and copying it to the Pico (mpremote cp); not done close to the deadline"
+    }
+  },
+  "power": {
+    "status": "not_measured",
+    "reason": "not measurable by software; no USB power-meter reading"
+  },
+  "previous_attempts": [
+    {
+      "session_id": "20261206T145810Z",
+      "device": [
+        "pico_ecg_gsr"
+      ],
+      "segments_s": {
+        "baseline": 180.0,
+        "recording_1": 304.9,
+        "break_1": 126.9,
+        "recording_2": 220.6
+      },
+      "loss_pct": {
+        "ecg": {
+          "baseline": 0.0,
+          "recording_1": 0.23,
+          "break_1": 99.66,
+          "recording_2": 0.19
+        },
+        "gsr": {
+          "baseline": 0.0,
+          "recording_1": 0.55,
+          "break_1": 99.53,
+          "recording_2": 0.54
+        }
+      },
+      "gaps": {
+        "ecg": 0,
+        "gsr": 0
+      },
+      "samples_in_break": {
+        "ecg": 107,
+        "gsr": 6
+      },
+      "prediction_interval_median_s": 10.0,
+      "pct_le_10_5_s": 100.0,
+      "signal_quality": {
+        "baseline": {
+          "ecg_pct_at_low_rail": 7.6,
+          "ecg_pct_at_high_rail": 8.7,
+          "ok": false,
+          "detail": "only 0/9 baseline spans had clean ECG"
+        },
+        "recording_1": {
+          "ecg_pct_at_low_rail": 6.9,
+          "ecg_pct_at_high_rail": 10.1
+        },
+        "recording_2": {
+          "ecg_pct_at_low_rail": 4.4,
+          "ecg_pct_at_high_rail": 8.5
+        },
+        "recording_rows_with_load_estimate": "0/52"
+      }
+    }
+  ],
+  "notes": [
+    "Session 20261206T145810Z (real Pico, same protocol) is kept under previous_attempts: ECG was saturating (about 16% of samples at the ADC rails), 0/9 baseline spans passed the ECG quality gate, so no cognitive-load estimate was produced. Timing results of that session were similar. The protocol was repeated after the electrodes were checked (10 s live check before Start: 0% at the rails).",
+    "All loss inside recording states is at the boundaries, not gaps (0 gaps in every state): recording_1 loses about 0.4 s of ECG just before Break; recording_2 loses about 1.2 s (ECG) / 2.1 s (GSR) just before Stop. Cause: the bridge decides store/drop by arrival time (state re-read every 0.5 s) and batches arrive about 0.65 s after their Pico timestamps; for the same reason 62 ECG / 2 GSR samples timestamped in the last 0.25 s of the break were stored.",
+    "Prediction rows during the break (14) carry fatigue only; cognitive load is empty in all of them (by design, so the avatar stays current).",
+    "9 of 49 recording rows have no load estimate: 2 at the start of recording and 3 after Resume (the model needs a full 20 s recorded span plus a 3 s ingest lag; first load estimate 38.9 s after Resume), and 4 in recording_2 where the 20 s ECG span failed the quality gate.",
+    "At Start of the session the bridge could not save its device_lock event to QuestDB (log: 'server closed the connection unexpectedly'; the database connection had been idle about 20 min). The lock still worked in memory and data was stored; the event is missing from session_events. The write is not retried.",
+    "The Pico connects to the broker only at power-up (MicropicoProject/main.py, no reconnect): after the stack was restarted it sent nothing until it was power-cycled.",
+    "Latency and resources were measured with two extra processes running (an extra MQTT subscriber and a ps sampler every 5 s); macOS ps %cpu is a smoothed (decaying) average."
+  ]
+}

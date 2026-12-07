@@ -1,0 +1,81 @@
+{
+  "run_utc": "2026-11-27T16:21:37Z",
+  "script": "analysis/logistic_load_model.py",
+  "model": "log-odds(high load) = -1.166 -0.293 * z(dRMSSD20) +0.128 * z(dPhasicAUC20)   (z = per-person standardised; high = RTLX > 50)",
+  "coefficients": {
+    "intercept": -1.1657,
+    "d_rmssd20_ms": -0.2927,
+    "d_phasic_auc20": 0.1278
+  },
+  "odds_ratio_per_sd": {
+    "d_rmssd20_ms": 0.746,
+    "d_phasic_auc20": 1.136
+  },
+  "training": {
+    "people": 22,
+    "maus_participants": 21,
+    "spans": 1968,
+    "high_spans": 474,
+    "hanzada_spans": 89,
+    "hanzada_high_spans": 12,
+    "weighting": "equal per person (each person's spans sum to 1)"
+  },
+  "training_fit_in_sample": {
+    "all_people": {
+      "span": {
+        "n": 1968,
+        "n_high": 474,
+        "accuracy": 0.759,
+        "balanced_accuracy": 0.5,
+        "always_majority_accuracy": 0.759,
+        "auc": 0.597
+      },
+      "period": {
+        "n": 156,
+        "n_high": 35,
+        "accuracy": 0.776,
+        "balanced_accuracy": 0.5,
+        "always_majority_accuracy": 0.776,
+        "auc": 0.634
+      }
+    },
+    "hanzada": {
+      "span": {
+        "n": 89,
+        "n_high": 12,
+        "accuracy": 0.854,
+        "balanced_accuracy": 0.494,
+        "always_majority_accuracy": 0.865,
+        "auc": 0.407
+      },
+      "period": {
+        "n": 30,
+        "n_high": 4,
+        "accuracy": 0.867,
+        "balanced_accuracy": 0.5,
+        "always_majority_accuracy": 0.867,
+        "auc": 0.433
+      }
+    }
+  },
+  "test_field_recording": {
+    "recording": "20261119T144453Z_busy",
+    "span": {
+      "n": 75,
+      "n_high": 60,
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.5,
+      "always_majority_accuracy": 0.8,
+      "auc": 0.448
+    },
+    "period": {
+      "n": 5,
+      "n_high": 4,
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.5,
+      "always_majority_accuracy": 0.8,
+      "auc": 0.75
+    }
+  },
+  "decisions_by": "Hanzada (2026-11-27): RTLX > 50, no balancing, 2 features, per-person z-score, equal weight per person, 20 s spans, unpenalised fit, recording 2 only, 0.5 cut-off"
+}

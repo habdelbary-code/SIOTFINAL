@@ -1,0 +1,11 @@
+{
+  "equation": "RTLX = 31.14 − 0.062 × ΔRMSSD20 (ms) + 0.806 × ΔphasicAUC20",
+  "trained_on": "MAUS dataset: 21 participants, 1879 twenty-second spans (Beh, Wu & Wu 2021, CC BY 4.0). Not the live model.",
+  "fitted_utc": "2026-11-27T16:06:14Z",
+  "coefficients": {
+    "intercept": 31.1442,
+    "d_rmssd20_ms": -0.0619,
+    "d_phasic_auc20": 0.8057
+  },
+  "details": "analysis/results/maus_transfer.json"
+}

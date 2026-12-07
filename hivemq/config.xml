@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+  HiveMQ CE broker config. Passwords are NOT stored here: environment-variable
+  placeholders (dollar sign + braces) are replaced from the container environment
+  (docker-compose.yml, values in .env). NOTE: HiveMQ substitutes placeholders
+  everywhere in this file, comments included, so never write one in a comment.
+  Ref: https://github.com/hivemq/hivemq-community-edition/wiki/Configuration
+       https://github.com/hivemq/hivemq-community-edition/wiki/Listener-configuration
+
+  Mutual TLS: every client (Pico, laptop bridge, recorders)
+  must present a certificate signed by the project CA (hivemq/tls/ca.crt), so a
+  device on the same network cannot publish fake ECG/GSR or read the data.
+-->
+<hivemq>
+    <listeners>
+        <tls-tcp-listener>
+            <port>8883</port>
+            <bind-address>0.0.0.0</bind-address>
+            <tls>
+                <keystore>
+                    <path>/opt/hivemq/tls/hivemq.jks</path>
+                    <password>${HIVEMQ_KEYSTORE_PASSWORD}</password>
+                    <private-key-password>${HIVEMQ_KEYSTORE_PASSWORD}</private-key-password>
+                </keystore>
+                <truststore>
+                    <path>/opt/hivemq/tls/truststore.jks</path>
+                    <password>${HIVEMQ_TRUSTSTORE_PASSWORD}</password>
+                </truststore>
+                <client-authentication-mode>REQUIRED</client-authentication-mode>
+            </tls>
+        </tls-tcp-listener>
+    </listeners>
+</hivemq>

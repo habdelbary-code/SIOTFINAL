@@ -1,0 +1,92 @@
+{
+  "run_utc": "2026-12-05T22:10:03Z",
+  "script": "analysis/ecg_rr_rejection.py",
+  "summary": {
+    "sessions": 10,
+    "rr_intervals": 6098,
+    "rejected": 281,
+    "pooled_rejected_pct": 4.6,
+    "per_session_rejected_pct_range": [
+      0.3,
+      17.0
+    ],
+    "per_session_rejected_pct_median": 3.2,
+    "pooled_mean_hr_bpm": 75.4,
+    "per_session_hr_bpm_range": [
+      64.9,
+      83.2
+    ]
+  },
+  "sessions": [
+    {
+      "session": "20261115T191819Z_moderate_s04",
+      "rr_intervals": 552,
+      "rejected": 94,
+      "rejected_pct": 17.0,
+      "mean_hr_bpm": 64.9
+    },
+    {
+      "session": "20261117T210326Z_quiet_s01",
+      "rr_intervals": 608,
+      "rejected": 66,
+      "rejected_pct": 10.9,
+      "mean_hr_bpm": 75.2
+    },
+    {
+      "session": "20261117T211257Z_quiet_s02",
+      "rr_intervals": 577,
+      "rejected": 29,
+      "rejected_pct": 5.0,
+      "mean_hr_bpm": 71.4
+    },
+    {
+      "session": "20261117T212227Z_moderate_s03",
+      "rr_intervals": 587,
+      "rejected": 11,
+      "rejected_pct": 1.9,
+      "mean_hr_bpm": 72.8
+    },
+    {
+      "session": "20261117T213130Z_quiet_s05",
+      "rr_intervals": 590,
+      "rejected": 17,
+      "rejected_pct": 2.9,
+      "mean_hr_bpm": 72.8
+    },
+    {
+      "session": "20261119T105829Z_busy_s06",
+      "rr_intervals": 673,
+      "rejected": 27,
+      "rejected_pct": 4.0,
+      "mean_hr_bpm": 83.2
+    },
+    {
+      "session": "20261125T154258Z_quiet_s07",
+      "rr_intervals": 629,
+      "rejected": 6,
+      "rejected_pct": 1.0,
+      "mean_hr_bpm": 78.6
+    },
+    {
+      "session": "20261125T155217Z_quiet_s08",
+      "rr_intervals": 616,
+      "rejected": 6,
+      "rejected_pct": 1.0,
+      "mean_hr_bpm": 77.0
+    },
+    {
+      "session": "20261125T160212Z_quiet_s09",
+      "rr_intervals": 657,
+      "rejected": 23,
+      "rejected_pct": 3.5,
+      "mean_hr_bpm": 80.8
+    },
+    {
+      "session": "20261127T154531Z_quiet_s10",
+      "rr_intervals": 609,
+      "rejected": 2,
+      "rejected_pct": 0.3,
+      "mean_hr_bpm": 76.1
+    }
+  ]
+}

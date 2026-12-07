@@ -1,0 +1,121 @@
+{
+  "run_utc": "2026-11-27T17:03:52Z",
+  "script": "analysis/hr_gsr_rerun.py",
+  "features": [
+    "d_hr20_bpm",
+    "d_phasic_auc20"
+  ],
+  "results": {
+    "A_own_regression": {
+      "equation": "RTLX = 26.14 \u2212 2.976 \u00d7 \u0394HR20 (bpm) + 6.748 \u00d7 \u0394phasicAUC20",
+      "p_block_clustered": {
+        "d_hr20_bpm": 0.085,
+        "d_phasic_auc20": 0.014
+      },
+      "r2_in_sample": 0.147,
+      "loso": {
+        "rmse": 22.9,
+        "rmse_mean": 23.6,
+        "r2": 0.058
+      },
+      "field_transfer_spans": {
+        "rmse": 25.73,
+        "rmse_mean": 24.52,
+        "r": 0.197
+      }
+    },
+    "B_maus_regression": {
+      "equation": "RTLX = 32.22 \u2212 0.294 \u00d7 \u0394HR20 (bpm) + 1.459 \u00d7 \u0394phasicAUC20",
+      "p_block_clustered": {
+        "d_hr20_bpm": 0.363,
+        "d_phasic_auc20": 0.466
+      },
+      "r2_in_sample": 0.006,
+      "within_maus_lopo": {
+        "rmse": 27.54,
+        "rmse_mean": 26.87,
+        "r2": -0.05
+      },
+      "test_own": {
+        "rmse": 23.46,
+        "rmse_maus_mean": 23.71,
+        "r2": 0.021,
+        "r": 0.354
+      }
+    },
+    "C_level_classification_per_block": {
+      "within_maus_lopo": {
+        "balanced_accuracy": 0.613,
+        "auc": 0.635
+      },
+      "maus_to_own": {
+        "balanced_accuracy": 0.575,
+        "auc": 0.54
+      },
+      "own_loso": {
+        "balanced_accuracy": 0.525,
+        "auc": 0.5
+      }
+    },
+    "D_logistic_rtlx50_unbalanced": {
+      "model": "log-odds = -1.161 +0.267*z(dHR20) +0.073*z(dPhasic)",
+      "train_auc_per_span": 0.607,
+      "field2_per_span": {
+        "accuracy": 0.2,
+        "balanced_accuracy": 0.5,
+        "auc": 0.342
+      },
+      "field2_P_high_range": [
+        0.08,
+        0.48
+      ]
+    },
+    "D_logistic_rtlx50_balanced": {
+      "model": "log-odds = -0.024 +0.310*z(dHR20) +0.077*z(dPhasic)",
+      "train_auc_per_span": 0.607,
+      "field2_per_span": {
+        "accuracy": 0.293,
+        "balanced_accuracy": 0.483,
+        "auc": 0.342
+      },
+      "field2_P_high_range": [
+        0.18,
+        0.78
+      ]
+    },
+    "E_maus_regression_per_person_z": {
+      "equation": "RTLX = 31.46 +5.612*z(dHR20) +1.022*z(dPhasic)",
+      "p_trial_clustered": {
+        "d_hr20_bpm": 0.0,
+        "d_phasic_auc20": 0.3256
+      },
+      "r2": 0.051
+    },
+    "F_ml_both_field_recordings_per_period": {
+      "linear regression": {
+        "rmse": 23.95,
+        "rmse_training_average": 24.3,
+        "r2_vs_training_average": 0.029,
+        "pearson_r": 0.424
+      },
+      "random forest": {
+        "rmse": 21.41,
+        "rmse_training_average": 24.3,
+        "r2_vs_training_average": 0.224,
+        "pearson_r": 0.759
+      },
+      "gradient boosting": {
+        "rmse": 21.79,
+        "rmse_training_average": 24.3,
+        "r2_vs_training_average": 0.196,
+        "pearson_r": 0.652
+      },
+      "k-nearest neighbours (k=50)": {
+        "rmse": 20.87,
+        "rmse_training_average": 24.3,
+        "r2_vs_training_average": 0.263,
+        "pearson_r": 0.797
+      }
+    }
+  }
+}

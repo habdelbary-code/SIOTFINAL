@@ -1,0 +1,105 @@
+{
+  "run_utc": "2026-11-25T21:37:06Z",
+  "script": "analysis/fatigue_gsr_check.py",
+  "data": "real field periods only",
+  "n_periods": 12,
+  "n_recordings": 2,
+  "mean_only": {
+    "lopo_rmse": 17.65,
+    "loro_rmse": 19.96
+  },
+  "models": {
+    "tonic only": {
+      "model": "tonic only",
+      "coefs": [
+        -17.142
+      ],
+      "p": [
+        0.0059
+      ],
+      "r2_adj": 0.502,
+      "lopo_rmse": 13.53,
+      "loro_rmse": 15.89
+    },
+    "phasic only": {
+      "model": "phasic only",
+      "coefs": [
+        -2.319
+      ],
+      "p": [
+        0.8055
+      ],
+      "r2_adj": -0.093,
+      "lopo_rmse": 20.12,
+      "loro_rmse": 24.46
+    },
+    "time only": {
+      "model": "time only",
+      "coefs": [
+        1.657
+      ],
+      "p": [
+        0.0
+      ],
+      "r2_adj": 0.884,
+      "lopo_rmse": 6.03,
+      "loro_rmse": 7.35
+    },
+    "time + tonic": {
+      "model": "time + tonic",
+      "coefs": [
+        1.448,
+        -4.057
+      ],
+      "p": [
+        0.0002,
+        0.2301
+      ],
+      "r2_adj": 0.892,
+      "lopo_rmse": 7.3,
+      "loro_rmse": 9.52
+    },
+    "time + phasic": {
+      "model": "time + phasic",
+      "coefs": [
+        1.66,
+        0.419
+      ],
+      "p": [
+        0.0,
+        0.8974
+      ],
+      "r2_adj": 0.872,
+      "lopo_rmse": 7.04,
+      "loro_rmse": 8.74
+    }
+  },
+  "nested_f_tests": {
+    "add tonic to time": {
+      "F": 1.658,
+      "p": 0.2301
+    },
+    "add phasic to time": {
+      "F": 0.018,
+      "p": 0.8974
+    }
+  },
+  "correlations": {
+    "r(tonic, time)": -0.683,
+    "r(phasic, time)": -0.099,
+    "r(tonic, fatigue)": -0.74,
+    "r(phasic, fatigue)": -0.08
+  },
+  "within_recording": {
+    "20261119T111534Z_busy": {
+      "n": 7,
+      "r(tonic, fatigue)": -0.823,
+      "r(phasic, fatigue)": 0.47
+    },
+    "20261119T144453Z_busy": {
+      "n": 5,
+      "r(tonic, fatigue)": -0.62,
+      "r(phasic, fatigue)": -0.638
+    }
+  }
+}

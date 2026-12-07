@@ -1,0 +1,80 @@
+{
+  "run_utc": "2026-12-05T22:31:31Z",
+  "script": "analysis/nonlinear_check.py",
+  "data": "real rows only (no synthetic)",
+  "n_windows": 269,
+  "n_blocks": 42,
+  "n_recordings": 12,
+  "results": {
+    "linear": {
+      "n_terms": 2,
+      "in_sample_r2": 0.23,
+      "adj_r2": 0.225,
+      "loro_rmse": 28.28,
+      "loro_rmse_mean_only": 31.88,
+      "loro_r2_vs_mean_only": 0.213,
+      "within_recording_block_r": 0.399
+    },
+    "quadratic": {
+      "n_terms": 4,
+      "in_sample_r2": 0.289,
+      "adj_r2": 0.279,
+      "loro_rmse": 28.53,
+      "loro_rmse_mean_only": 31.88,
+      "loro_r2_vs_mean_only": 0.199,
+      "within_recording_block_r": 0.37
+    },
+    "interaction": {
+      "n_terms": 3,
+      "in_sample_r2": 0.231,
+      "adj_r2": 0.223,
+      "loro_rmse": 28.82,
+      "loro_rmse_mean_only": 31.88,
+      "loro_r2_vs_mean_only": 0.183,
+      "within_recording_block_r": 0.117
+    },
+    "quad+interaction": {
+      "n_terms": 5,
+      "in_sample_r2": 0.294,
+      "adj_r2": 0.28,
+      "loro_rmse": 28.5,
+      "loro_rmse_mean_only": 31.88,
+      "loro_r2_vs_mean_only": 0.201,
+      "within_recording_block_r": 0.243
+    },
+    "piecewise (knot 0)": {
+      "n_terms": 4,
+      "in_sample_r2": 0.321,
+      "adj_r2": 0.31,
+      "loro_rmse": 28.76,
+      "loro_rmse_mean_only": 31.88,
+      "loro_r2_vs_mean_only": 0.186,
+      "within_recording_block_r": 0.315
+    },
+    "saturating (tanh)": {
+      "n_terms": 2,
+      "in_sample_r2": 0.307,
+      "adj_r2": 0.302,
+      "loro_rmse": 27.11,
+      "loro_rmse_mean_only": 31.88,
+      "loro_r2_vs_mean_only": 0.277,
+      "within_recording_block_r": 0.313
+    }
+  },
+  "linear_residual_mean_by_quintile": {
+    "d_rmssd20_ms": [
+      -0.6,
+      -6.5,
+      -3.5,
+      11.7,
+      -1.2
+    ],
+    "d_phasic_auc20": [
+      -9.5,
+      7.2,
+      0.2,
+      7.2,
+      -5.2
+    ]
+  }
+}

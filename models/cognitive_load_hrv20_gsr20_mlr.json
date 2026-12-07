@@ -1,0 +1,11 @@
+{
+  "equation": "RTLX = 25.22 + 0.144 × ΔRMSSD20 (ms) + 5.962 × ΔphasicAUC20",
+  "trained_on": "all 10 n-back sessions: 89 twenty-second spans from 30 blocks",
+  "fitted_utc": "2026-11-27T15:55:34Z",
+  "coefficients": {
+    "intercept": 25.2223,
+    "d_rmssd20_ms": 0.1439,
+    "d_phasic_auc20": 5.9619
+  },
+  "details": "analysis/results/cognitive_load_hrv20_gsr20_mlr_fit.json"
+}

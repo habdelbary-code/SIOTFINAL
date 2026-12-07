@@ -1,0 +1,194 @@
+{
+  "run_utc": "2026-12-05T22:31:36Z",
+  "script": "analysis/augmentation_test.py",
+  "note": "Test folds are REAL data only; synthetic copies (SYNTHETIC) only ever in training folds.",
+  "n_real_rows": 269,
+  "n_synthetic_rows": {
+    "real only": 0,
+    "real + all synthetic": 55,
+    "real + synthetic >= 12 dB": 47,
+    "CONTROL: real + clean duplicates": 55
+  },
+  "synthetic_snr_db_by_session": {
+    "20261119T105829Z_busy_s06_noisy_24dB": 24.0,
+    "20261125T155217Z_quiet_s08_noisy_12dB": 12.0,
+    "20261117T211257Z_quiet_s02_noisy_12dB": 12.0,
+    "20261115T191819Z_moderate_s04_noisy_24dB": 24.0,
+    "20261125T160212Z_quiet_s09_noisy_06dB": 6.0,
+    "20261117T212227Z_moderate_s03_noisy_06dB": 6.0,
+    "20261117T213130Z_quiet_s05_noisy_00dB": 0.0,
+    "20261127T154531Z_quiet_s10_noisy_00dB": 0.0,
+    "20261117T210326Z_quiet_s01_noisy_18dB": 18.0,
+    "20261125T154258Z_quiet_s07_noisy_18dB": 18.0
+  },
+  "results": {
+    "real only": {
+      "linear (OLS)": {
+        "rmse": 28.28,
+        "r2_vs_mean_only": 0.213,
+        "within_recording_block_r": 0.399,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          0,
+          0
+        ]
+      },
+      "ridge (alpha=1)": {
+        "rmse": 28.29,
+        "r2_vs_mean_only": 0.212,
+        "within_recording_block_r": 0.399,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          0,
+          0
+        ]
+      },
+      "kNN": {
+        "rmse": 27.77,
+        "r2_vs_mean_only": 0.241,
+        "within_recording_block_r": 0.398,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          0,
+          0
+        ]
+      },
+      "random forest": {
+        "rmse": 27.42,
+        "r2_vs_mean_only": 0.26,
+        "within_recording_block_r": 0.199,
+        "recordings_beating_mean_only": "4/12",
+        "synthetic_rows_per_fold": [
+          0,
+          0
+        ]
+      }
+    },
+    "real + all synthetic": {
+      "linear (OLS)": {
+        "rmse": 27.53,
+        "r2_vs_mean_only": 0.254,
+        "within_recording_block_r": 0.409,
+        "recordings_beating_mean_only": "7/12",
+        "synthetic_rows_per_fold": [
+          46,
+          55
+        ]
+      },
+      "ridge (alpha=1)": {
+        "rmse": 27.54,
+        "r2_vs_mean_only": 0.254,
+        "within_recording_block_r": 0.409,
+        "recordings_beating_mean_only": "7/12",
+        "synthetic_rows_per_fold": [
+          46,
+          55
+        ]
+      },
+      "kNN": {
+        "rmse": 27.59,
+        "r2_vs_mean_only": 0.251,
+        "within_recording_block_r": 0.422,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          46,
+          55
+        ]
+      },
+      "random forest": {
+        "rmse": 27.67,
+        "r2_vs_mean_only": 0.247,
+        "within_recording_block_r": 0.236,
+        "recordings_beating_mean_only": "4/12",
+        "synthetic_rows_per_fold": [
+          46,
+          55
+        ]
+      }
+    },
+    "real + synthetic >= 12 dB": {
+      "linear (OLS)": {
+        "rmse": 27.06,
+        "r2_vs_mean_only": 0.28,
+        "within_recording_block_r": 0.414,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          38,
+          47
+        ]
+      },
+      "ridge (alpha=1)": {
+        "rmse": 27.07,
+        "r2_vs_mean_only": 0.279,
+        "within_recording_block_r": 0.414,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          38,
+          47
+        ]
+      },
+      "kNN": {
+        "rmse": 27.66,
+        "r2_vs_mean_only": 0.247,
+        "within_recording_block_r": 0.432,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          38,
+          47
+        ]
+      },
+      "random forest": {
+        "rmse": 28.23,
+        "r2_vs_mean_only": 0.216,
+        "within_recording_block_r": 0.214,
+        "recordings_beating_mean_only": "4/12",
+        "synthetic_rows_per_fold": [
+          38,
+          47
+        ]
+      }
+    },
+    "CONTROL: real + clean duplicates": {
+      "linear (OLS)": {
+        "rmse": 26.93,
+        "r2_vs_mean_only": 0.287,
+        "within_recording_block_r": 0.398,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          46,
+          55
+        ]
+      },
+      "ridge (alpha=1)": {
+        "rmse": 26.93,
+        "r2_vs_mean_only": 0.286,
+        "within_recording_block_r": 0.398,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          46,
+          55
+        ]
+      },
+      "kNN": {
+        "rmse": 27.7,
+        "r2_vs_mean_only": 0.245,
+        "within_recording_block_r": 0.381,
+        "recordings_beating_mean_only": "5/12",
+        "synthetic_rows_per_fold": [
+          46,
+          55
+        ]
+      },
+      "random forest": {
+        "rmse": 27.69,
+        "r2_vs_mean_only": 0.246,
+        "within_recording_block_r": 0.167,
+        "recordings_beating_mean_only": "4/12",
+        "synthetic_rows_per_fold": [
+          46,
+          55
+        ]
+      }
+    }
+  }
+}

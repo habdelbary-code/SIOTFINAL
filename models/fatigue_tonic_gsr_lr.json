@@ -1,0 +1,154 @@
+{
+  "model": "mental_fatigue (0-100) ~ b0 + b1 * gsr_tonic_z (simple OLS), REAL data only",
+  "fitted_utc": "2026-12-05T22:31:09Z",
+  "script": "analysis/fit_fatigue_tonic_gsr.py",
+  "synthetic": false,
+  "training_data": {
+    "n-back": {
+      "rows": 16,
+      "recordings": [
+        "20261125T154258Z_quiet_s07",
+        "20261125T155217Z_quiet_s08",
+        "20261125T160212Z_quiet_s09",
+        "20261127T154531Z_quiet_s10"
+      ]
+    },
+    "field": {
+      "rows": 12,
+      "recordings": [
+        "20261119T111534Z_busy",
+        "20261119T144453Z_busy"
+      ]
+    }
+  },
+  "n_rows": 28,
+  "n_recordings": 6,
+  "coefficients": {
+    "intercept": {
+      "estimate": 29.7594,
+      "se": 3.228,
+      "ci95": [
+        23.1241,
+        36.3947
+      ],
+      "p": 0.0
+    },
+    "gsr_tonic_z": {
+      "estimate": -3.2676,
+      "se": 3.9719,
+      "ci95": [
+        -11.4319,
+        4.8968
+      ],
+      "p": 0.41818
+    }
+  },
+  "r2": 0.025,
+  "r2_adj": -0.012,
+  "rmse": 16.2,
+  "loro_cv": {
+    "rmse_model": 19.28,
+    "rmse_mean_only": 18.17,
+    "r2_out_of_sample": -0.126
+  },
+  "comparison_same_rows": {
+    "time_on_task_min": {
+      "coefficients": {
+        "intercept": {
+          "estimate": 22.6592,
+          "se": 4.4255,
+          "ci95": [
+            13.5624,
+            31.756
+          ],
+          "p": 2e-05
+        },
+        "time_on_task_min": {
+          "estimate": 0.7215,
+          "se": 0.3553,
+          "ci95": [
+            -0.0089,
+            1.4519
+          ],
+          "p": 0.05265
+        }
+      },
+      "r2": 0.137,
+      "r2_adj": 0.104,
+      "rmse": 15.24,
+      "loro_cv": {
+        "rmse_model": 18.7,
+        "rmse_mean_only": 18.17,
+        "r2_out_of_sample": -0.059
+      }
+    },
+    "time_on_task_min + gsr_tonic_z": {
+      "coefficients": {
+        "intercept": {
+          "estimate": 23.1124,
+          "se": 4.7829,
+          "ci95": [
+            13.2618,
+            32.963
+          ],
+          "p": 6e-05
+        },
+        "time_on_task_min": {
+          "estimate": 0.6899,
+          "se": 0.3787,
+          "ci95": [
+            -0.09,
+            1.4698
+          ],
+          "p": 0.08045
+        },
+        "gsr_tonic_z": {
+          "estimate": -1.1256,
+          "se": 3.9832,
+          "ci95": [
+            -9.3291,
+            7.0779
+          ],
+          "p": 0.77982
+        }
+      },
+      "r2": 0.14,
+      "r2_adj": 0.071,
+      "rmse": 15.22,
+      "loro_cv": {
+        "rmse_model": 19.24,
+        "rmse_mean_only": 18.17,
+        "r2_out_of_sample": -0.121
+      }
+    }
+  },
+  "f_test_add_tonic_to_time": {
+    "F": 0.08,
+    "df": [
+      1,
+      25
+    ],
+    "p": 0.7798
+  },
+  "corr_tonic_time": -0.295,
+  "within_recording_r_tonic_fatigue": {
+    "20261119T111534Z_busy": -0.823,
+    "20261119T144453Z_busy": -0.62,
+    "20261125T154258Z_quiet_s07": 0.755,
+    "20261125T155217Z_quiet_s08": -0.647,
+    "20261125T160212Z_quiet_s09": 0.988,
+    "20261127T154531Z_quiet_s10": 0.314
+  },
+  "feature": "gsr_tonic_z: mean of GSR_SIGN * zscore(raw ADC counts), z-scored over the whole recording; n-back: rated 60 s block (start rating: first 60 s after Start); field: rated 5 min period",
+  "parameters": {
+    "gsr_sign_fixed": -1,
+    "start_window_ms": 60000
+  },
+  "caveats": [
+    "Single participant, few recordings: pilot only.",
+    "Within-recording z-score: tonic averages ~0 per recording, so between-session fatigue differences (e.g. starting fatigue) cannot be explained by this feature.",
+    "Tonic GSR also drifts as electrode gel hydrates after attachment, which rises with time like fatigue does (general knowledge, not verified for this sensor).",
+    "n-back ratings are 'right now'; field ratings are 'over the last 5 minutes'.",
+    "Not used live yet: the live predictor uses models/fatigue_lr.json (time on task)."
+  ]
+}
